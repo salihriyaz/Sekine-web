@@ -402,27 +402,35 @@ html[data-theme=day] .btn{background:linear-gradient(135deg,#e2b65a,#c9962f);col
 #gate button{min-width:220px;min-height:50px;border-radius:99px;font-weight:700;font-size:16px}
 .g-sound{background:linear-gradient(135deg,#ffe3a0,#e9c66d);color:#2a1e08}
 .g-silent{color:#b9b6d8;border:1px solid rgba(255,255,255,.2)!important}
+#gate,#intro{background:linear-gradient(#04061a,#0b0f30 45%,#1b1a48 78%,#2a2256)}
+#intro{display:block}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
-.i-moon{position:absolute;width:160px;height:160px;left:50%;top:14%;margin-left:-80px;opacity:0;transform:translateY(60px);transition:opacity 2.4s ease,transform 3.4s cubic-bezier(.2,.8,.2,1)}
-#intro.p1 .i-moon{opacity:1;transform:none}
-#intro.p3 .i-moon{opacity:.35}
-.i-center{position:relative;width:100%;padding:0 18px;margin-top:40px}
-.i-cal{width:100%;max-width:640px;height:auto;overflow:visible}
-.i-cal text{font-family:var(--ar);font-size:104px;fill:transparent;stroke:#ffe3a0;stroke-width:1.4;stroke-dasharray:2600;stroke-dashoffset:2600;opacity:0}
-#intro.p2 .i-cal text{opacity:1;animation:draw 3.6s ease forwards,fillin 1.6s 3s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fillin{to{fill:#ffe3a0;filter:drop-shadow(0 0 18px rgba(255,220,140,.8))}}
+.i-dawn{position:absolute;inset:0;opacity:0;background:radial-gradient(130% 44% at 50% 82%,rgba(255,190,130,.62),rgba(214,120,130,.3) 45%,transparent 78%);transition:opacity 5s ease}
+#intro.p3 .i-dawn{opacity:1}
+.i-city{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(38%,270px)}
+.i-win{fill:#ffd98a;opacity:0;transition:opacity 2s}
+#intro.p2 .i-win{opacity:1;animation:tw 4.5s ease-in-out infinite}
+.i-moon{position:absolute;width:clamp(120px,21vh,190px);aspect-ratio:1;left:50%;top:9%;translate:-50% 0;opacity:0;transition:opacity 1.6s ease}
+#intro.p1 .i-moon{opacity:1}
+.i-center{position:absolute;left:0;right:0;top:calc(9% + clamp(120px,21vh,190px) + 1vh);padding:0 18px}
+.i-cal{display:flex;flex-direction:column;font-family:var(--ar);font-size:clamp(34px,min(13vw,6.8vh),64px);line-height:1.8;color:#ffe9b4;text-shadow:0 0 22px rgba(255,214,130,.35)}
+/* dolgu: maske, taşan harekeleri kırpmasın */
+.i-cal span{display:block;padding:.6em .4em;margin:-.6em 0;-webkit-mask:linear-gradient(to left,#000 44%,transparent 56%) 0 0/250% 100% no-repeat;mask:linear-gradient(to left,#000 44%,transparent 56%) 0 0/250% 100% no-repeat}
+#intro.p2 .i-cal span{animation:iyaz 1.9s ease-in-out forwards}
+#intro.p2 .i-cal span+span{animation-delay:1.2s}
+@keyframes iyaz{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
 .i-tr{font-family:var(--serif);font-size:clamp(20px,5.6vw,26px);line-height:1.5;margin:10px 0 4px}
 .i-tr span{opacity:0;display:inline-block;transform:translateY(8px);transition:opacity 1s,transform 1s}
 #intro.p3 .i-tr span{opacity:1;transform:none}
 #intro.p3 .i-tr span:nth-child(2){transition-delay:.5s}#intro.p3 .i-tr span:nth-child(3){transition-delay:1s}#intro.p3 .i-tr span:nth-child(4){transition-delay:1.5s}#intro.p3 .i-tr span:nth-child(5){transition-delay:2.1s}
-.i-src{font-size:13px;letter-spacing:2px;color:#b9b6d8;opacity:0;transition:opacity 1s 2.8s}
+.i-src{margin:0;font-size:13px;letter-spacing:2px;color:#d6d0ea;opacity:0;transition:opacity 1s 2.8s}
 #intro.p3 .i-src{opacity:1}
-.i-logo{position:absolute;bottom:calc(60px + var(--safe-b));display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(16px);transition:1.2s}
+.i-logo{position:absolute;left:0;right:0;bottom:calc(24px + var(--safe-b));display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(16px);transition:1.2s}
 #intro.p4 .i-logo{opacity:1;transform:none}
-.i-logo b{font-family:var(--serif);font-size:40px;color:#ffe3a0}.i-logo small{font-size:12px;letter-spacing:3px;color:#b9b6d8;text-transform:uppercase}
-.i-go{margin-top:14px;min-width:200px;min-height:50px;border-radius:99px;background:linear-gradient(135deg,#ffe3a0,#e9c66d);color:#2a1e08;font-weight:800;font-size:17px}
-.i-skip{position:absolute;top:calc(14px + var(--safe-t));right:14px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1);color:#ddd;font-size:13px}
+.i-logo b{font-family:var(--serif);font-size:36px;line-height:1.2;color:#ffe3a0}
+.i-go{margin-top:6px;min-width:200px;min-height:50px;border-radius:99px;background:linear-gradient(135deg,#ffe3a0,#e9c66d);color:#2a1e08;font-weight:800;font-size:17px}
+.i-skip{position:absolute;top:calc(14px + var(--safe-t));right:14px;padding:8px 14px;border-radius:99px;background:#23264a;color:#ddd;font-size:13px}
+@media (max-height:700px){.i-moon{width:96px;top:7%}.i-center{top:calc(7% + 96px)}.i-city{height:225px}.i-logo{bottom:calc(12px + var(--safe-b))}}
 #toast{position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%) translateY(-20px);background:var(--bg2);border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:.35s;z-index:1200;pointer-events:none;max-width:92vw;text-align:center;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #toast.show{opacity:1;transform:translateX(-50%)}
 /* SVG animasyonları */
@@ -2014,57 +2022,83 @@ window.Daily = (function () {
   return { META, run: (n, root, api, st) => map[n](root, api, st), dayNo };
 })();
 </script>
-<script>// Sinematik açılış: yıldızlar → hilal → nur parçacıkları → Ra'd 28 hattı → Sekîne
+<script>// Sinematik açılış: ışıltılar hilale dönüşür → ayet altındaki boş gökte yazılır → ufuk ağarır → Sekîne
 window.Intro = (function () {
-  function run({ sound, reciter, verse, onDone }) {
+  // Hilal gerçek bir hilal şeklidir (üstüne koyu daire konmaz); uçları 45° yukarı bakar.
+  const CR = "M64.1 34.2 A38 38 0 1 0 105.0 80.8 A31 31 0 1 1 64.1 34.2Z";
+  const win = (x, y) => `<rect x="${x}" y="${y}" width="3" height="5" rx="1.5" class="i-win" style="animation-delay:${((x * 7) % 23) / 10}s"/>`;
+  const minare = (x, h) => `<path d="M${x - 3} 130V${130 - h}h6V130Z M${x - 5} ${130 - h * .62}h10v3h-10Z M${x - 5} ${130 - h}h10v3h-10Z M${x - 3} ${130 - h} L${x} ${130 - h - 17} L${x + 3} ${130 - h}Z"/>`;
+  const SKY = `<svg class="i-city" viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 104 C50 84 96 96 140 90 C200 82 250 98 300 86 C330 80 350 84 360 88 V240 H0Z" fill="#1a1a44" opacity=".75"/>
+    <g fill="#0b0d2a">${minare(112, 78)}${minare(248, 78)}${minare(136, 56)}${minare(224, 56)}
+      <path d="M150 130 V98 H154 C154 80 166 70 180 66 C194 70 206 80 206 98 H210 V130Z M179 66 V56 h2 V66Z M132 130 V112 C132 103 141 99 148 98 L152 130Z M228 130 V112 C228 103 219 99 212 98 L208 130Z"/>
+      <path d="M20 130v-16h16v-8h14v24Z M58 130v-12h20v12Z M284 130v-14h18v14Z M306 130v-22h14v8h16v14Z"/>
+      <path d="M0 128 C60 114 110 124 180 122 C250 120 300 112 360 126 V240 H0Z"/></g>
+    ${[[26, 119], [42, 112], [66, 122], [160, 108], [170, 106], [180, 105], [190, 106], [200, 108], [290, 120], [312, 113], [327, 120]].map(([x, y]) => win(x - 1.5, y)).join("")}
+  </svg>`;
+  function run({ sound, reciter, verse, lines, onDone }) {
     const el = document.createElement("div");
     el.id = "intro";
     el.innerHTML = `
+      <div class="i-dawn"></div>
       <canvas id="ic"></canvas>
-      <svg class="i-moon" viewBox="0 0 200 200"><defs><radialGradient id="img"><stop offset="0" stop-color="#fff6d0" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#img)"/><circle cx="100" cy="100" r="40" fill="#fff4cf"/><circle cx="118" cy="90" r="36" fill="#070a1c"/></svg>
+      ${SKY}
+      <svg class="i-moon" viewBox="0 0 140 140"><defs><radialGradient id="img"><stop offset="0" stop-color="#ffeebc" stop-opacity=".16"/><stop offset=".5" stop-color="#ffe6a8" stop-opacity=".06"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient><linearGradient id="imc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe2a0"/></linearGradient></defs><circle cx="68" cy="72" r="68" fill="url(#img)"/><path d="${CR}" fill="#ffe2a0" opacity=".55" style="filter:blur(7px)"/><path d="${CR}" fill="url(#imc)"/></svg>
       <div class="i-center">
-        <svg class="i-cal" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid meet"><text x="500" y="150" text-anchor="middle" direction="rtl">أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ</text></svg>
+        <div class="i-cal" lang="ar" dir="rtl">${lines.map((l) => `<span>${l}</span>`).join("")}</div>
         <p class="i-tr"><span>Bilesiniz ki,</span> <span>kalpler</span> <span>ancak</span> <span>Allah'ı anmakla</span> <span>huzur bulur.</span></p>
         <p class="i-src">Ra'd · 28</p>
       </div>
-      <div class="i-logo"><b>Sekîne</b><small>kalbe inen sükûnet</small><button class="i-go">Bismillah</button></div>
+      <div class="i-logo"><b>Sekîne</b><button class="i-go">Bismillah</button></div>
       <button class="i-skip">Geç ›</button>`;
     document.body.appendChild(el);
-    const cv = el.querySelector("#ic"), cx = cv.getContext("2d");
+    const cv = el.querySelector("#ic"), cx = cv.getContext("2d"), moon = el.querySelector(".i-moon"), mid = el.querySelector(".i-center");
     const dpr = Math.min(2, devicePixelRatio || 1);
-    let W, H, stars = [], parts = [], t0 = performance.now(), raf, phase = 0, closed = false;
-    const size = () => { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
-    size(); addEventListener("resize", size);
-    for (let i = 0; i < 180; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + .3, p: Math.random() * 6, s: .3 + Math.random() });
-    for (let i = 0; i < 140; i++) { const a = Math.random() * Math.PI * 2, d = .6 + Math.random() * .6; parts.push({ a, d, sp: .002 + Math.random() * .004, r: Math.random() * 2 + .6 }); }
+    let W, H, M, T, stars = [], parts = [], t0 = performance.now(), raf, closed = false;
+    const size = () => {
+      W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+      const b = moon.getBoundingClientRect(); M = { x: (b.left + b.width / 2) * dpr, y: (b.top + b.height / 2) * dpr, k: b.height / 140 * dpr };
+      T = { a: mid.offsetTop * dpr, b: (mid.offsetTop + mid.offsetHeight) * dpr }; // yazı bölgesi: yıldızlar burada söner
+    };
+    size(); addEventListener("resize", size); if (document.fonts) document.fonts.ready.then(() => !closed && size());
+    for (let i = 0; i < 150; i++) stars.push({ x: Math.random(), y: Math.pow(Math.random(), 1.25) * .74, r: Math.random() * 1.1 + .35, p: Math.random() * 6, s: .3 + Math.random() * .8 });
+    // Işıltıların varacağı yer: hilalin içinden seçilen noktalar
+    const path = new Path2D(CR), aim = [];
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    while (aim.length < 150) { const x = 15 + Math.random() * 100, y = 15 + Math.random() * 110; if (cx.isPointInPath(path, x, y)) aim.push([x - 70, y - 70]); }
+    for (const [ax, ay] of aim) { const a = Math.random() * 6.28, d = .55 + Math.random() * .7; parts.push({ ax, ay, a, d, w: Math.random() * 1.1, r: Math.random() * 1.3 + .6 }); }
+    const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     function draw(now) {
       const t = (now - t0) / 1000;
       cx.clearRect(0, 0, W, H);
-      const sa = Math.min(1, t / 2.5);
-      for (const s of stars) { const a = sa * (.35 + .65 * Math.abs(Math.sin(t * s.s + s.p))); cx.fillStyle = `rgba(255,246,220,${a})`; cx.beginPath(); cx.arc(s.x * W, (s.y * H + t * 4 * s.s * dpr) % H, s.r * dpr, 0, 7); cx.fill(); }
-      if (t > 2.6) {
-        const k = Math.min(1, (t - 2.6) / 3);
-        const ccx = W / 2, ccy = H * .42, R = Math.max(W, H) * .6;
-        for (const p of parts) {
-          const d = p.d * (1 - k * .92), ang = p.a + t * p.sp * 20;
-          const x = ccx + Math.cos(ang) * d * R, y = ccy + Math.sin(ang) * d * R * .7;
-          cx.fillStyle = `rgba(255,222,150,${.25 + k * .6})`; cx.beginPath(); cx.arc(x, y, p.r * dpr, 0, 7); cx.fill();
-        }
-        if (k > .5) { const g = cx.createRadialGradient(ccx, ccy, 0, ccx, ccy, 260 * dpr); g.addColorStop(0, `rgba(255,232,170,${(k - .5) * .5})`); g.addColorStop(1, "rgba(255,232,170,0)"); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+      const sa = Math.min(1, t / 1.8), dim = Math.max(0, Math.min(1, (t - 2.6) / 1.2)), pad = 26 * dpr;
+      for (const s of stars) {
+        const y = s.y * H, near = Math.max(0, Math.min(1, Math.min(y - T.a + pad, T.b + pad - y) / pad));
+        const a = sa * (.3 + .6 * Math.abs(Math.sin(t * s.s + s.p))) * (1 - near * dim) * (Math.hypot(s.x * W - M.x, y - M.y) < 48 * M.k ? 1 - sa * dim : 1);
+        if (a < .02) continue;
+        cx.fillStyle = `rgba(255,246,224,${a})`; cx.beginPath(); cx.arc(s.x * W, y, s.r * dpr, 0, 7); cx.fill();
       }
+      if (t < 5) for (const p of parts) {
+        const k = ease(Math.max(0, Math.min(1, (t - .3 - p.w) / 2.1))), R = Math.max(W, H) * p.d * .7 * (1 - k), an = p.a + k * 1.8;
+        const x = M.x + p.ax * M.k * k + Math.cos(an) * R, y = M.y + p.ay * M.k * k + Math.sin(an) * R;
+        const a = Math.min(1, t / .8) * (.25 + .75 * k) * Math.max(0, Math.min(1, (4.6 - t) / 1.2));
+        if (a > .02) { cx.fillStyle = `rgba(255,228,164,${a})`; cx.beginPath(); cx.arc(x, y, p.r * dpr, 0, 7); cx.fill(); }
+      }
+      // tek kayan yıldız, yazının üstünden geçmez
+      const m = (t - 9.2) / .9;
+      if (m > 0 && m < 1) { const x = W * (.98 - m * .42), y = H * (.05 + m * .07), g = cx.createLinearGradient(x, y, x + W * .16, y - H * .027), q = Math.sin(m * Math.PI); g.addColorStop(0, `rgba(255,250,235,${q * .9})`); g.addColorStop(1, "rgba(255,250,235,0)"); cx.strokeStyle = g; cx.lineWidth = 1.6 * dpr; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + W * .16, y - H * .027); cx.stroke(); }
       raf = requestAnimationFrame(draw);
     }
     raf = requestAnimationFrame(draw);
     const at = (ms, f) => setTimeout(() => !closed && f(), ms);
     if (sound) { Sound.setAmbient("ambiyans", .8); Sound.chime(587, .08); }
-    at(400, () => el.classList.add("p1"));
-    at(3000, () => el.classList.add("p2"));
-    at(4200, () => { if (sound) { Sound.chime(880, .06); } });
-    at(6200, () => {
+    at(2500, () => { el.classList.add("p1"); if (sound) Sound.chime(880, .06); });
+    at(3500, () => el.classList.add("p2"));
+    at(6400, () => {
       el.classList.add("p3");
       if (sound && verse) { Sound.setAmbient(null); setTimeout(() => !closed && Sound.playQueue(verse, { title: "Ra'd 28" }, reciter), 900); }
     });
-    at(11500, () => el.classList.add("p4"));
+    at(9800, () => el.classList.add("p4"));
     function close() {
       if (closed) return; closed = true;
       el.classList.add("out");
@@ -3850,9 +3884,11 @@ window.Community = (function () {
     if (S.askedMe || Community.joined() || !Community.live) return; S.askedMe = 1; save();
     sheet(`<div class="sh-h"><div><b>Sana nasıl seslenelim?</b><small>Rumuz ve avatar seç; sıralamada, dua halkasında bu adla görünürsün.</small></div></div><p class="about">E-posta ya da telefon istemiyoruz. Şimdi istemezsen sağ üstteki avatardan sonra da yapabilirsin.</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sm ghost" data-x>Şimdi değil</button><button class="btn sm" data-ok>Profil oluştur</button></div>`, (c, close) => { $("[data-x]", c).onclick = close; $("[data-ok]", c).onclick = () => { close(); setTimeout(() => Community.editProfile(), 320); }; });
   }
+  // Ra'd 28'in son cümlesi, Kur'an verisinden: "elâ bi-zikrillâhi / tatmainnu'l-kulûb"
+  function introLines() { const w = queueFor("13:28")[0].ar.replace(/[﴿﴾٠-٩\u06dd]/g, "").trim().split(/\s+/).filter((x) => /[\u0621-\u064a\u0671]/.test(x)).slice(-5); return [w.slice(0, 3).join(" "), w.slice(3).join(" ")]; }
   const wantIntro = S.introMode === "always" || (S.introMode === "daily" && S.introLast !== today());
   if (wantIntro && !/[?&]nointro/.test(location.search)) {
-    Intro.gate((snd) => { Intro.run({ sound: snd, reciter: reciter(), verse: queueFor("13:28"), onDone: () => { S.introLast = today(); save(); if (snd && S.amb) Sound.setAmbient(S.amb); setTimeout(askProfile, 900); } }); });
+    Intro.gate((snd) => { Intro.run({ sound: snd, reciter: reciter(), verse: queueFor("13:28"), lines: introLines(), onDone: () => { S.introLast = today(); save(); if (snd && S.amb) Sound.setAmbient(S.amb); setTimeout(askProfile, 900); } }); });
   } else setTimeout(askProfile, 1500);
   window.__sekine = { goBack, askProfile, gameResult, openFollow, recite, S, go, openGame, openStory, openDaily, SEQ: () => SEQ, goTo, shareImage, dayPct };
 })();
