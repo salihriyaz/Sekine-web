@@ -721,7 +721,7 @@ html[data-theme=day] .btn:not(.ghost){background:linear-gradient(135deg,#d9a642,
 .q-nav{display:flex;justify-content:space-between;gap:10px;padding:18px 0}.q-nav button{min-height:46px;padding:0 16px;border-radius:99px;border:1px solid var(--line);font-weight:700}
 /* okuma zemini: desen ve renk geçişi yok, yüksek karşıtlık */
 .k-krem{--qz:#fbf5e4;--qi:#1b160d;--qm:#4b4335;--qg:#8a5f12;--ql:rgba(80,60,20,.18)}.k-beyaz{--qz:#fff;--qi:#111;--qm:#444;--qg:#86600f;--ql:rgba(0,0,0,.13)}.k-koyu{--qz:#0a0a0c;--qi:#f3ead6;--qm:#b9b4a8;--qg:#e6c274;--ql:rgba(255,255,255,.14)}.k-kum{--qz:#ecdcbc;--qi:#231808;--qm:#54452c;--qg:#7a4e0c;--ql:rgba(70,45,10,.22)}.k-yesil{--qz:#dfeadb;--qi:#12210f;--qm:#3b4d37;--qg:#4d6415;--ql:rgba(20,60,20,.2)}.k-lacivert{--qz:#0f1630;--qi:#fbf4e2;--qm:#c3c6de;--qg:#ffd98a;--ql:rgba(255,255,255,.13)}
-#v-kuran.q-acik{z-index:2}.q-read{max-width:none;min-height:100%;background:var(--qz);color:var(--qi)}.q-read>*{max-width:640px;margin-left:auto;margin-right:auto}
+#v-kuran.q-acik,#v-riyaz.q-acik{z-index:2}.q-read{max-width:none;min-height:100%;background:var(--qz);color:var(--qi)}.q-read>*{max-width:640px;margin-left:auto;margin-right:auto}
 .q-read .q-bar{background:var(--qz);border-color:var(--ql)}.q-read .q-bar small,.q-read .about{color:var(--qm)}.q-read .q-row button.on:not(.sw){background:var(--qg);color:var(--qz);border-color:transparent}.q-read .q-row button:not(.sw){border-color:var(--ql)}.q-read .rec-pick span{color:var(--qi)}
 .q-read .q-ar,.q-sayfa{color:var(--qi);line-height:2.05;word-spacing:.07em}.q-read .q-ar{padding:0 4px}.q-read .q-tr{color:var(--qm);font-size:var(--mf,15px);line-height:1.6;margin-top:8px}.q-read .on .q-tr{color:var(--qi)}.q-read .q-no{border-color:var(--qg);color:var(--qg)}
 .nb{white-space:nowrap}.q-read .q-vs article{border-color:var(--ql);padding:12px 0 12px;contain-intrinsic-size:auto 130px}.q-read .q-vs article.on{background:rgba(214,160,50,.16)}
@@ -735,6 +735,16 @@ html[data-theme=day] .btn:not(.ghost){background:linear-gradient(135deg,#d9a642,
 .q-kay{display:grid;grid-template-columns:1fr auto auto auto;grid-template-columns:104px auto 1fr auto;align-items:center;gap:10px;min-height:50px;font-size:15px}.q-kay i{font-style:normal;color:var(--qm)}.q-kay input{width:100%;height:36px;accent-color:#d9a441}
 .q-pan .q-row button:not(.sw){border-color:var(--ql);color:inherit}.q-pan .q-gor button{flex:1}.q-pan .q-row button.on:not(.sw){background:var(--qg);color:var(--qz);border-color:transparent}.q-pan .rec-pick span{color:inherit}
 .q-iml{margin-bottom:14px}.q-iml>small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin:0 2px 4px}.q-iml>div{display:flex;align-items:center;border-bottom:1px solid var(--line)}.q-iml>div button:first-child{flex:1;display:flex;align-items:center;gap:10px;min-height:50px;text-align:left;color:var(--ink)}.q-iml svg{color:var(--gold);flex:none}.q-iml span{color:var(--muted);font-size:13.5px;margin-left:auto}.q-iml>div button:last-child{width:44px;height:44px;font-size:21px;color:var(--muted)}
+.q-yer{font-size:13px;color:var(--qm);min-height:24px;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--ql);text-underline-offset:3px}.q-bar .q-yer{width:auto;height:auto;background:none;border:0;border-radius:0;display:block}
+.q-gor{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;border:1px solid var(--ql);margin-bottom:8px}.q-gor button{min-height:38px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--qm)}.q-gor .on{background:var(--qg);color:var(--qz)}
+.q-tek .q-sayfa{margin:0;padding:0;line-height:1.95;text-align-last:center}.q-tek .q-bes{font-size:calc(var(--qf)*.95);line-height:1.8;margin:2px 0}.q-tek .about{margin-top:14px}.q-tek{touch-action:pan-y}
+.q-bas{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:4px 0;padding:2px 12px;border:1px solid var(--qg);border-radius:10px;font-family:var(--ar);font-size:calc(var(--qf)*.95);line-height:1.7;color:var(--qg)}.q-bas small{font-family:var(--serif);font-size:14px}
+.q-tek .q-nav{align-items:center;padding:8px 0}.q-nav button:disabled{opacity:.35}.q-tek .q-nav button{min-height:44px;padding:0 14px;font-size:14.5px}
+.q-git{display:flex;gap:8px;margin-bottom:12px}.q-git input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;text-align:center}.q-cz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.q-cz button{min-height:44px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.ry-n{display:flex;justify-content:space-between;align-items:center;color:var(--qg);font-size:14px;font-weight:700}.ry-t{margin:0 0 12px;font-size:var(--mf);line-height:1.65;color:var(--qi);white-space:pre-line}.ry .q-ar{line-height:1.95;font-family:Amiri,var(--ar);color:var(--qi);opacity:.92}.ry-k{margin:10px 0 0;font-size:13px;color:var(--qm)}.ry details{margin-top:4px;color:var(--qm);font-size:calc(var(--mf) - 1px);line-height:1.6}.ry summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--qg);cursor:pointer;list-style:none}.ry summary::-webkit-details-marker{display:none}.ry summary:after{content:"⌄";margin-left:6px}.ry details[open] summary:after{content:"⌃"}.ry details p{white-space:pre-line;margin:0 0 10px}.ry details b{display:block;color:var(--qi);margin:6px 0 4px}.ry details a{color:var(--qg);font-size:13.5px;display:inline-block;padding:8px 0}
+.q-read.ry .q-vs article{padding:14px 0;contain-intrinsic-size:auto 420px}.ry-l b{font-size:16px}.ry-l .ry-b{font-family:inherit;font-size:15px;font-weight:600;line-height:1.4}
+body:has(#v-kuran.active .q-tek) .top{display:none}.q-tek.page{padding:var(--safe-t) 12px 110px}.q-tek .q-bar{top:0;padding:4px 0;margin-bottom:6px}.q-tek .q-gor{margin-bottom:4px;padding:3px}.q-tek .q-gor button{min-height:34px}.q-tek .q-nav{padding:4px 0}
+.q-read .about a{color:var(--qg)}.q-pan select{color:var(--qi);background:transparent;border:1px solid var(--ql)}.q-pan select option{color:#111;background:#fff}.q-pan .sw:not(.on){background:var(--qm);opacity:.55}
 /* Namaz */
 .nz-h{font-family:var(--serif);font-size:24px;margin:4px 0}.nz-top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.nz-top button{font-weight:700;color:var(--gold2);min-height:40px;padding:0 12px}.nz-top small{color:var(--muted);font-size:14px}.nz-top b{font-size:42px;font-variant-numeric:tabular-nums;line-height:1.1;font-weight:700}
 .nz-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.nz-times div{padding:11px 6px;border-radius:14px;text-align:center;background:var(--card);border:1px solid var(--line)}.nz-times small{display:block;color:var(--muted);font-size:13px}.nz-times b{font-size:19px;font-variant-numeric:tabular-nums}.nz-times .on{border-color:var(--gold);background:rgba(233,198,109,.18)}
@@ -788,6 +798,7 @@ html[data-theme=day] .btn:not(.ghost){background:linear-gradient(135deg,#d9a642,
     <section id="v-namaz" class="view"></section>
     <section id="v-kuran" class="view"></section>
     <section id="v-dua" class="view"></section>
+    <section id="v-riyaz" class="view"></section>
     <section id="v-halka" class="view"></section>
     <section id="v-bahce" class="view"></section>
     <div id="player"><div class="pl-i" role="button" aria-label="Meal takibi"><div class="pl-t"></div><div class="pl-ar"></div><div class="pl-tr"></div><div class="pl-r"></div></div><button class="pl-prev" aria-label="Önceki ayet"></button><button class="pl-pp" aria-label="Oynat/Duraklat"></button><button class="pl-next" aria-label="Sonraki ayet"></button><button class="pl-x" aria-label="Kapat"></button></div>
@@ -2423,7 +2434,7 @@ window.Hukuk = (function () {
   D.gizlilik = { t: "Gizlilik Politikası", k: "Kısa ve açık hâli", h: `
     <p><b>Kısaca:</b> Halka'ya katılmazsan hiçbir kişisel verin cihazından çıkmaz. Katılırsan yalnızca rumuzun, avatarın ve uygulama içi sayılarınla paylaşımların saklanır. Reklam yok, takip aracı yok, veri satışı yok.</p>
     <p><b>Google Play sürümü:</b> Halka bu sürümde şimdilik kapalıdır. Hesap açılmaz, sunucumuza hiçbir veri gönderilmez, kişisel veri toplanmaz. Aşağıda Halka için yazılanlar yalnızca Halka'nın açık olduğu web sürümü için geçerlidir.</p>
-    <h3>Cihazında kalanlar</h3><p>Zikir, vird, namaz takibi, nasıl hissettiğine dair seçimler, şehir, notlar, kaydedilenler, Kur'an'da kaldığın yer ve yer imlerin, yazdıysan adın, ayarlar. Uygulamayı silersen bunlar da silinir. Yedekleme kapalıdır; bu bilgiler Google hesabına da kopyalanmaz.</p>
+    <h3>Cihazında kalanlar</h3><p>Zikir, vird, namaz takibi, nasıl hissettiğine dair seçimler, şehir, notlar, kaydedilenler, Kur'an'da ve kitapta kaldığın yer, yer imlerin, yazdıysan adın, ayarlar. Uygulamayı silersen bunlar da silinir. Yedekleme kapalıdır; bu bilgiler Google hesabına da kopyalanmaz.</p>
     <h3>İzinler</h3><ul><li><b>Bildirim:</b> yalnızca sen hatırlatma veya vakit bildirimi açarsan. Bildirimler telefonunda kurulur.</li><li><b>İnternet:</b> tilavet ve Halka için.</li><li><b>Ön planda çalışma:</b> tilavetin ekran kapalıyken sürmesi için.</li></ul><p>Konum, kamera, mikrofon, rehber ve dosya izni istenmez.</p>
     <h3>Halka verileri</h3><p>Veriler şifreli bağlantıyla (HTTPS) taşınır. Veritabanı doğrudan erişime kapalıdır; her istek kimlik denetiminden geçer. Ayrıntılar Aydınlatma Metni'ndedir.</p>
     <h3>Yaş</h3><p>Halka 18 yaş ve üzeri içindir. Uygulamanın geri kalanı kişisel veri toplamadığı için yaş sınırı yoktur. 18 yaşından küçük birinin Halka'ya katıldığını fark edersek hesabını sileriz.</p>
@@ -2446,6 +2457,7 @@ window.Hukuk = (function () {
     <li><b>Kart, dua ve kıssalardaki kısa mealler:</b> yaygın Türkçe meallerden yararlanılarak kısaltılmıştır; tam meal için Kur'an ekranına bak.</li>
     <li><b>Tilavetler:</b> Mişari Râşid el-Afâsî, Abdulbâsıt Abdussamed, Mahmûd Halîl el-Husarî, M. Sıddîk el-Minşâvî, Mâhir el-Muaykılî; <a href="https://alquran.cloud" target="_blank" rel="noopener">islamic.network</a> ve <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a> üzerinden, ticari olmayan kullanım için çalınır. Hakları okuyuculara ve yayıncılarına aittir. Ali el-Huzeyfî, Muhammed Eyyûb, İbrâhim el-Ahdar: Kral Fahd Mushaf Basım Kompleksi'nin genel kullanıma açtığı kayıtlar.</li>
     <li><b>Mushaf sayfa ve cüz numaraları:</b> 604 sayfalık Medine düzeni, quran-meta (MIT lisansı).</li>
+    <li><b>Riyâzü's-Sâlihîn:</b> İmam Nevevî'nin eserindeki hadislerden Türkçe çevirisi serbestçe yayımlananlar. Arapça metin, çeviri, açıklama ve dereceler <a href="https://hadeethenc.com/tr" target="_blank" rel="noopener">HadeethEnc.com</a> (Nebevî Hadisler Ansiklopedisi Tercümesi), sürüm 1.71.0, 20 Eylül 2026; değiştirilmeden kullanılır. Açıklamalar o yayının görüşüdür.</li>
     <li><b>Dua sesleri:</b> Hamad ed-Düreyhim, Hisnü'l-Müslim kayıtları, IslamHouse.com.</li>
     <li><b>Siyer yayınları:</b> Diyanet Radyo'ya aittir; uygulamada çalınmaz, kendi YouTube kanalı açılır.</li>
     <li><b>Hadisler:</b> kaynak kitabın adıyla, anlamca aktarılmıştır.</li>
@@ -2616,7 +2628,7 @@ window.Kuran = (function () {
   // ayet numarası son kelimeden ayrılıp alt satıra düşmesin
   const metin = (x, i) => { const w = x.split(" "), son = w.pop(); return `${esc(w.join(" "))} <span class="nb">${esc(son)}\u00a0<span class="q-no">${AD(i + 1)}</span></span>`; };
   const KAGIT = [["krem", "Krem"], ["beyaz", "Beyaz"], ["kum", "Kum"], ["yesil", "Yeşil"], ["lacivert", "Lacivert"], ["koyu", "Siyah"]];
-  const kagit = () => S().qKagit || (document.documentElement.dataset.theme === "day" ? "krem" : "lacivert");
+  const kagit = () => window.__sekine.S.qKagit || (document.documentElement.dataset.theme === "day" ? "krem" : "lacivert");
   // Mushaf sayfaları (604 sayfalık Medine düzeni): ayetin sayfası ve cüzü
   const bul = (L, g) => { let a = 0, b = L.length - 1; while (a < b) { const m = (a + b + 1) >> 1; L[m] <= g ? (a = m) : (b = m - 1); } return a + 1; };
   const sayfaNo = (n, v) => bul(ctx.H.sayfa.p, off[n - 1] + v), cuzNo = (n, v) => bul(ctx.H.sayfa.j, off[n - 1] + v);
@@ -2625,56 +2637,101 @@ window.Kuran = (function () {
   function imKoy(n, v) {
     const l = IM(), i = l.findIndex((x) => x.s === n && x.v === v); if (i >= 0) l.splice(i, 1); else { l.unshift({ s: n, v, ad: data[n - 1][1] }); l.length = Math.min(l.length, 40); }
     ctx.save(); ctx.haptic(10); ctx.toast(i >= 0 ? "Yer imi kaldırıldı" : `${data[n - 1][1]} ${v}. ayete yer imi kondu`);
-    root.querySelectorAll(`.q-a[data-v="${v}"]`).forEach((a) => a.classList.toggle("im", i < 0)); ust(); return i < 0;
+    root.querySelectorAll(`.q-a[data-s="${n}"][data-v="${v}"]`).forEach((a) => a.classList.toggle("im", i < 0)); ust(); return i < 0;
   }
   function ust() { if (!cur) return; const k = cur.v, b = root.querySelector(".q-ime"), s = root.querySelector(".q-yer"); if (b) { b.classList.toggle("on", imVar(cur.n, k)); b.setAttribute("aria-pressed", imVar(cur.n, k)); } if (s) s.textContent = `Sayfa ${sayfaNo(cur.n, k)} · ${cuzNo(cur.n, k)}. cüz`; }
   const kaydir = (ad, al, min, max, val) => `<label class="q-kay"><span>${ad}</span><i style="font-size:14px">A</i><input type="range" data-k="${al}" min="${min}" max="${max}" step="1" value="${val}"><i style="font-size:23px">A</i></label>`;
   const sw = (ad, al, on) => `<div class="q-row"><span>${ad}</span><button class="sw ${on ? "on" : ""}" data-b="${al}" aria-label="${ad}"></button></div>`;
 
-  function reader({ n, v }) {
-    if (S().qV !== 2) { S().qV = 2; if (!S().qFont || S().qFont >= 32) S().qFont = 26; } // 3.7: eski varsayılan (34) çok büyüktü
-    const s = data[n - 1], size = S().qFont || 26, mf = S().qMealF || 15, meal = S().qMeal !== false, sayfa = !!S().qSayfa;
-    const L = []; s[3].forEach((x, i) => { const p = sayfaNo(n, i + 1); if (!L.length || L[L.length - 1].p !== p) L.push({ p, a: i }); L[L.length - 1].b = i; });
-    const im = (i) => (imVar(n, i + 1) ? " im" : "");
-    root.classList.add("q-acik");
-    root.innerHTML = `<div class="page q-read k-${kagit()} ${S().qKalin ? "kalin" : ""}" style="--qf:${size}px;--mf:${mf}px">
-      <div class="q-bar"><button class="q-back" aria-label="Sûre listesi">‹</button><div><b>${esc(s[1])}</b><small class="q-yer"></small></div><button class="q-ime" aria-label="Buraya yer imi koy">${imSvg}</button><button class="q-play" aria-label="Dinle">${ctx.I.play}</button><button class="q-set" aria-label="Yazı ve zemin">Aa</button></div>
-      ${n !== 1 && n !== 9 ? `<p class="q-bes">${esc(data[0][3][0][0])}</p>` : ""}
-      <div class="q-vs ${meal || sayfa ? "" : "nomeal"}">${L.map(({ p, a, b }, j) => `<section class="q-sy" data-p="${p}" data-b="${b + 1}">${sayfa ? `<p class="q-sayfa">${s[3].slice(a, b + 1).map((x, i) => `<span class="q-a${im(a + i)}" data-v="${a + i + 1}">${metin(x[0], a + i)}</span> `).join("")}</p><div class="q-pg">${p}</div>`
-      : `${j ? `<div class="q-pg">Sayfa ${p}</div>` : ""}${s[3].slice(a, b + 1).map((x, i) => `<article class="q-a${im(a + i)}" data-v="${a + i + 1}"><p class="q-ar">${metin(x[0], a + i)}</p><div class="q-al"><p class="q-tr"><b>${a + i + 1}</b> ${esc(trOf(n, a + i))}</p><button class="q-im" aria-label="Yer imi">${imSvg}</button></div></article>`).join("")}`}</section>`).join("")}</div>
-      <div class="q-nav">${n > 1 ? `<button data-go="${n - 1}">‹ ${esc(data[n - 2][1])}</button>` : "<span></span>"}${n < 114 ? `<button data-go="${n + 1}">${esc(data[n][1])} ›</button>` : ""}</div>
-      <p class="about">${sayfa ? "Bir ayete dokununca meali açılır." : "Bir ayete dokunursan tilavet oradan başlar."} Meal: ${esc(MEAL[meal1()][1])}. <a href="https://kuran.diyanet.gov.tr" target="_blank" rel="noopener">Diyanet İşleri mealini kendi sitesinde aç ↗</a></p></div>
-      <div class="q-perde" hidden></div>
+  const panel = (o) => `<div class="q-perde" hidden></div>
       <div class="q-pan k-${kagit()}" hidden role="dialog" aria-label="Yazı ve zemin">
         <div class="q-pb"><b>Yazı ve zemin</b><button class="q-kapat">Tamam</button></div>
         <div class="q-zem">${KAGIT.map(([k, t]) => `<button data-z="${k}" class="k-${k}${kagit() === k ? " on" : ""}"><i>ع</i><small>${t}</small></button>`).join("")}</div>
-        ${kaydir("Ayet yazısı", "qFont", 18, 46, size)}${sayfa ? "" : kaydir("Meal yazısı", "qMealF", 12, 24, mf)}
-        <div class="q-row q-gor"><button data-g="" class="${sayfa ? "" : "on"}">Ayet ayet</button><button data-g="1" class="${sayfa ? "on" : ""}">Mushaf sayfası</button></div>
-        ${sayfa ? "" : sw("Meali göster", "qMeal", meal)}${sw("Kalın yazı", "qKalin", S().qKalin)}${sw("Okuduğum sayfaları virdime yaz", "qVird", S().qVird !== false)}
-        <label class="rec-pick"><span>Meal</span><select class="mealSel">${Object.entries(MEAL).map(([k, m]) => `<option value="${k}" ${k === meal1() ? "selected" : ""}>${m[0]}</option>`).join("")}</select></label>${recSel()}</div>`;
-    const q = (x) => root.querySelector(x), pan = q(".q-pan"), perde = q(".q-perde"), w = q(".q-read");
-    const ac = (o) => { pan.hidden = perde.hidden = !o; };
-    q(".q-back").onclick = back; q(".q-set").onclick = () => ac(pan.hidden); q(".q-kapat").onclick = perde.onclick = () => ac(false);
-    q(".q-play").onclick = () => play(n, seen()); q(".q-ime").onclick = () => { cur.v = seen(); imKoy(n, cur.v); };
-    const yeniden = () => { const k = seen(); ctx.save(); reader({ n, v: k }); root.querySelector(".q-pan").hidden = root.querySelector(".q-perde").hidden = false; };
-    let tut = 0; pan.addEventListener("input", (e) => { const d = e.target.dataset.k; if (!d) return; if (!tut) tut = seen(); S()[d] = +e.target.value; w.style.setProperty(d === "qFont" ? "--qf" : "--mf", e.target.value + "px"); if (tut > 1) to(tut, false); });
-    pan.addEventListener("change", (e) => { if (e.target.dataset.k) { tut = 0; ctx.save(); } });
+        ${kaydir(o.kisa ? "Arapça yazı" : "Ayet yazısı", "qFont", 16, 46, o.qf)}${o.sayfa ? sw("Sayfayı ekrana sığdır", "qSigdir", S().qSigdir !== false) : kaydir(o.kisa ? "Türkçe yazı" : "Meal yazısı", "qMealF", 12, 24, o.mf)}
+        ${o.sayfa || o.kisa ? "" : sw("Meali göster", "qMeal", o.meal)}${sw("Kalın yazı", "qKalin", window.__sekine.S.qKalin)}${sw(o.kisa ? "Okuduğum hadisleri virdime yaz" : "Okuduğum sayfaları virdime yaz", "qVird", window.__sekine.S.qVird !== false)}
+        ${o.kisa ? "" : `<label class="rec-pick"><span>Meal</span><select class="mealSel">${Object.entries(MEAL).map(([k, m]) => `<option value="${k}" ${k === meal1() ? "selected" : ""}>${m[0]}</option>`).join("")}</select></label>${recSel()}`}</div>`;
+  function panelBagla(R, c, o) {
+    const pan = R.querySelector(".q-pan"), perde = R.querySelector(".q-perde"), w = R.querySelector(".q-read"), ac = (x) => { pan.hidden = perde.hidden = !x; };
+    R.querySelector(".q-set").onclick = () => ac(pan.hidden); R.querySelector(".q-kapat").onclick = perde.onclick = () => ac(false);
+    const kay = (e, b) => { const d = e.target.dataset.k; if (!d) return; c.S[d] = +e.target.value; o.deger && o.deger(d, +e.target.value, b); if (b) c.save(); };
+    pan.addEventListener("input", (e) => kay(e, false)); pan.addEventListener("change", (e) => kay(e, true));
     pan.onclick = (e) => {
       const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-      if (d.g !== undefined) { S().qSayfa = !!d.g; return yeniden(); }
-      if (d.z) { S().qKagit = d.z; KAGIT.forEach(([x]) => [w, pan].forEach((y) => y.classList.toggle("k-" + x, x === d.z))); pan.querySelectorAll("[data-z]").forEach((x) => x.classList.toggle("on", x === b)); }
-      else if (d.b) { const y = !(d.b === "qKalin" ? S().qKalin : S()[d.b] !== false); S()[d.b] = y; b.classList.toggle("on", y); if (d.b === "qKalin") w.classList.toggle("kalin", y); if (d.b === "qMeal") q(".q-vs").classList.toggle("nomeal", !y); }
-      ctx.save();
+      if (d.z) { c.S.qKagit = d.z; KAGIT.forEach(([x]) => [w, pan].forEach((y) => y.classList.toggle("k-" + x, x === d.z))); pan.querySelectorAll("[data-z]").forEach((x) => x.classList.toggle("on", x === b)); }
+      else if (d.b) { const y = !(d.b === "qKalin" ? c.S.qKalin : c.S[d.b] !== false); c.S[d.b] = y; b.classList.toggle("on", y); if (d.b === "qKalin") w.classList.toggle("kalin", y); o.dugme && o.dugme(d.b, y); }
+      c.save();
     };
-    bindRec(pan);
+    if (pan.querySelector(".recSel")) bindRec(pan);
+  }
+
+  function reader({ n, v }) {
+    if (S().qV !== 2) { S().qV = 2; if (!S().qFont || S().qFont >= 32) S().qFont = 26; } // 3.7: eski varsayılan (34) çok büyüktü
+    const s = data[n - 1], size = S().qFont || 26, mf = S().qMealF || 15, meal = S().qMeal !== false, sayfa = !!S().qSayfa;
+    if (!sayfa) root.ontouchstart = root.ontouchend = null;
+    const L = []; if (!sayfa) s[3].forEach((x, i) => { const p = sayfaNo(n, i + 1); if (!L.length || L[L.length - 1].p !== p) L.push({ p, a: i }); L[L.length - 1].b = i; });
+    const p0 = sayfaNo(n, v), P = ctx.H.sayfa.p;
+    const im = (i) => (imVar(n, i + 1) ? " im" : "");
+    root.classList.add("q-acik");
+    root.innerHTML = `<div class="page q-read ${sayfa ? "q-tek" : ""} k-${kagit()} ${S().qKalin ? "kalin" : ""}" style="--qf:${size}px;--mf:${mf}px">
+      <div class="q-bar"><button class="q-back" aria-label="Sûre listesi">‹</button><div><b>${esc(s[1])}</b><button class="q-yer" aria-label="Sayfaya git"></button></div><button class="q-ime" aria-label="Buraya yer imi koy">${imSvg}</button><button class="q-play" aria-label="Dinle">${ctx.I.play}</button><button class="q-set" aria-label="Yazı ve zemin">Aa</button></div>
+      <div class="q-gor"><button data-g="" class="${sayfa ? "" : "on"}">Mealli</button><button data-g="1" class="${sayfa ? "on" : ""}">Sayfa sayfa</button></div>
+      ${!sayfa && n !== 1 && n !== 9 ? `<p class="q-bes">${esc(data[0][3][0][0])}</p>` : ""}
+      <div class="q-vs ${meal || sayfa ? "" : "nomeal"}">${sayfa ? sayfaHTML(p0) : L.map(({ p, a, b }, j) => `<section class="q-sy" data-p="${p}" data-b="${b + 1}">${j ? `<div class="q-pg">Sayfa ${p}</div>` : ""}${s[3].slice(a, b + 1).map((x, i) => `<article class="q-a${im(a + i)}" data-s="${n}" data-v="${a + i + 1}"><p class="q-ar">${metin(x[0], a + i)}</p><div class="q-al"><p class="q-tr"><b>${a + i + 1}</b> ${esc(trOf(n, a + i))}</p><button class="q-im" aria-label="Yer imi">${imSvg}</button></div></article>`).join("")}</section>`).join("")}</div>
+      <div class="q-nav">${sayfa ? `<button data-p="${p0 + 1}" ${p0 > 603 ? "disabled" : ""}>‹ Sonraki</button><button data-git>${p0} / 604</button><button data-p="${p0 - 1}" ${p0 < 2 ? "disabled" : ""}>Önceki ›</button>` : `${n > 1 ? `<button data-go="${n - 1}">‹ ${esc(data[n - 2][1])}</button>` : "<span></span>"}${n < 114 ? `<button data-go="${n + 1}">${esc(data[n][1])} ›</button>` : ""}`}</div>
+      <p class="about">${sayfa ? "Sağa kaydırınca sonraki sayfa gelir. Bir ayete dokununca meali açılır." : "Bir ayete dokunursan tilavet oradan başlar."} Meal: ${esc(MEAL[meal1()][1])}. <a href="https://kuran.diyanet.gov.tr" target="_blank" rel="noopener">Diyanet İşleri mealini kendi sitesinde aç ↗</a></p></div>
+      ${panel({ qf: size, mf, sayfa, meal })}`;
+    const q = (x) => root.querySelector(x);
+    q(".q-back").onclick = back; q(".q-play").onclick = () => play(cur.n, seen()); q(".q-ime").onclick = () => { cur.v = seen(); imKoy(cur.n, cur.v); };
+    const yeniden = () => { cur.v = seen(); ctx.save(); reader(cur); };
+    const gor = (g) => { cur.v = seen(); S().qSayfa = g; ctx.save(); reader(cur); };
+    q(".q-gor").onclick = (e) => { const b = e.target.closest("[data-g]"); if (b && !!b.dataset.g !== sayfa) gor(!!b.dataset.g); };
+    q(".q-yer").onclick = git;
+    let tut = 0;
+    panelBagla(root, ctx, {
+      deger: (al, x, bitti) => { if (sayfa) { S().qSigdir = false; q(".q-read").style.setProperty("--qf", x + "px"); const f = q("[data-b=qSigdir]"); f && f.classList.remove("on"); return; } if (!tut) tut = seen(); q(".q-read").style.setProperty(al === "qFont" ? "--qf" : "--mf", x + "px"); if (tut > 1) to(tut, false); if (bitti) tut = 0; },
+      dugme: (al, y) => { if (al === "qMeal") q(".q-vs").classList.toggle("nomeal", !y); if (al === "qSigdir") { y ? sigdir() : q(".q-read").style.setProperty("--qf", (S().qFont || 26) + "px"); } if (al === "qKalin" && sayfa) sigdir(); },
+    });
     q(".mealSel").onchange = (e) => { const k = e.target.value; mealYukle(k).then(() => { S().meal = k; yeniden(); }).catch(() => { e.target.value = meal1(); ctx.toast("Bu meal yüklenemedi"); }); };
-    q(".q-vs").onclick = (e) => { const a = e.target.closest(".q-a"); if (!a || String(getSelection())) return; const k = +a.dataset.v; if (e.target.closest(".q-im")) return imKoy(n, k); if (!sayfa) return play(n, k);
-      ctx.sheet(`<div class="sh-h"><div><b>${esc(s[1])} · ${k}. ayet</b></div></div><p class="q-ar" style="--qf:26px">${esc(s[3][k - 1][0])}</p><p class="q-tr">${esc(trOf(n, k - 1))}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sm ghost" data-i>${imVar(n, k) ? "Yer imini kaldır" : "Yer imi koy"}</button><button class="btn sm" data-p>${ctx.I.play} Buradan dinle</button></div>`, (c, close) => { c.querySelector("[data-i]").onclick = () => { close(); imKoy(n, k); }; c.querySelector("[data-p]").onclick = () => { close(); play(n, k); }; }); };
-    q(".q-nav").onclick = (e) => { const b = e.target.closest("[data-go]"); if (b) { e.stopPropagation(); open(+b.dataset.go); } };
+    q(".q-vs").onclick = (e) => { const a = e.target.closest(".q-a"); if (!a || String(getSelection())) return; const m = +a.dataset.s, k = +a.dataset.v; if (e.target.closest(".q-im")) return imKoy(m, k); if (!sayfa) return play(m, k);
+      ctx.sheet(`<div class="sh-h"><div><b>${esc(data[m - 1][1])} · ${k}. ayet</b></div></div><p class="q-ar" style="--qf:26px">${esc(data[m - 1][3][k - 1][0])}</p><p class="q-tr">${esc(trOf(m, k - 1))}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sm ghost" data-i>${imVar(m, k) ? "Yer imini kaldır" : "Yer imi koy"}</button><button class="btn sm" data-p>${ctx.I.play} Buradan dinle</button></div>`, (c, close) => { c.querySelector("[data-i]").onclick = () => { close(); imKoy(m, k); }; c.querySelector("[data-p]").onclick = () => { close(); play(m, k); }; }); };
+    q(".q-nav").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; e.stopPropagation(); if (b.dataset.go) open(+b.dataset.go); else if (b.dataset.p) cevir(+b.dataset.p); else git(); };
+    if (sayfa) {
+      const ilk = q(".q-a"); cur = { n: ilk && !root.querySelector(`.q-a[data-s="${n}"][data-v="${v}"]`) ? +ilk.dataset.s : n, v }; sigdir(); document.fonts && document.fonts.ready.then(() => cur && sigdir());
+      let bx = null; root.ontouchstart = (e) => { bx = e.touches.length === 1 && !e.target.closest(".q-pan") ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; };
+      root.ontouchend = (e) => { if (!bx) return; const t = e.changedTouches[0], dx = t.clientX - bx[0], dy = t.clientY - bx[1]; if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.7) cevir(p0 + (dx > 0 ? 1 : -1)); bx = null; }; // mushaf sağdan sola: sağa kaydırınca ilerler
+      root.scrollTop = 0; mark(); ust(); root.onscroll = null; S().qLast = { s: cur.n, v: cur.v, ad: data[cur.n - 1][1] }; ctx.save(); return say();
+    }
     root.scrollTop = 0; if (v > 1) to(v, false);
     mark(); ust();
     let t; root.onscroll = () => { if (!cur) return; clearTimeout(t); t = setTimeout(() => { if (!cur) return; const k = seen(); cur.v = k; S().qLast = { s: cur.n, v: k, ad: data[cur.n - 1][1] }; ust(); ctx.save(); }, 250); };
     S().qLast = { s: n, v, ad: data[n - 1][1] }; ctx.save(); say();
+  }
+  // Bir mushaf sayfası: birden çok sûre içerebilir
+  function sayfaHTML(p) {
+    const P = ctx.H.sayfa.p, son = P[p] || 6237; let h = "", ac = false;
+    for (let g = P[p - 1]; g < son; g++) {
+      const s = bul(off.map((x) => x + 1), g), i = g - off[s - 1] - 1, x = data[s - 1][3][i];
+      if (!i) { if (ac) h += "</p>"; h += `<div class="q-bas">${esc(data[s - 1][0])}<small>${esc(data[s - 1][1])}</small></div>${s !== 1 && s !== 9 ? `<p class="q-bes">${esc(data[0][3][0][0])}</p>` : ""}<p class="q-sayfa">`; ac = true; } else if (!ac) { h += `<p class="q-sayfa">`; ac = true; }
+      h += `<span class="q-a${imVar(s, i + 1) ? " im" : ""}" data-s="${s}" data-v="${i + 1}">${metin(x[0], i)}</span> `;
+    }
+    return `<section class="q-sy" data-p="${p}">${h}</p></section>`;
+  }
+  // Sayfanın tamamı ekrana sığacak en büyük yazı (16 pikselin altına inmez)
+  function sigdir() {
+    const w = root.querySelector(".q-tek"), sy = root.querySelector(".q-sy"), nv = root.querySelector(".q-nav"); if (!w || !sy) return; if (S().qSigdir === false) return w.style.setProperty("--qf", (S().qFont || 26) + "px");
+    const alan = root.clientHeight - (sy.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop) - nv.offsetHeight - 10; let a = 16, b = 34;
+    while (b - a > .4) { const m = (a + b) / 2; w.style.setProperty("--qf", m + "px"); sy.offsetHeight <= alan ? (a = m) : (b = m); } w.style.setProperty("--qf", a.toFixed(1) + "px");
+  }
+  function cevir(p, v) {
+    if (p < 1 || p > 604) return; const y = p > sayfaNo(cur.n, cur.v) ? 1 : -1, g = ctx.H.sayfa.p[p - 1], s = bul(off.map((x) => x + 1), g); ctx.haptic(6); cur = v || { n: s, v: g - off[s - 1] }; reader(cur);
+    const sy = root.querySelector(".q-sy"); if (sy && sy.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) sy.animate([{ transform: `translateX(${-y * 46}px)`, opacity: .1 }, { transform: "none", opacity: 1 }], { duration: 210, easing: "ease-out" });
+  }
+  function git() {
+    const p = sayfaNo(cur.n, cur.v), J = ctx.H.sayfa.j;
+    ctx.sheet(`<div class="sh-h"><div><b>Sayfaya git</b><small>Şu an ${p}. sayfadasın</small></div></div><form class="q-git"><input type="number" inputmode="numeric" min="1" max="604" placeholder="1 – 604" aria-label="Sayfa numarası"><button class="btn">Git</button></form><div class="q-cz">${J.map((x, i) => `<button data-c="${bul(ctx.H.sayfa.p, x)}">${i + 1}</button>`).join("")}</div><p class="about">Üstteki sayılar cüzler.</p>`.replace("Üstteki sayılar cüzler.", "Sayılar cüz numaralarıdır."), (c, close) => {
+      const f = (x) => { if (!(x >= 1 && x <= 604)) return ctx.toast("1 ile 604 arasında bir sayı yaz"); close(); S().qSayfa = true; cevir(Math.round(x)); };
+      c.querySelector("form").onsubmit = (e) => { e.preventDefault(); f(+c.querySelector("input").value); }; c.querySelector(".q-cz").onclick = (e) => { const b = e.target.closest("[data-c]"); if (b) f(+b.dataset.c); };
+    });
   }
   // Okunan sayfayı virde yazar: sayfa, uzunluğuna göre makul bir süre açık kaldıysa ve sonuna gelindiyse sayılır.
   // Sûre sayfanın ortasında bitiyorsa payı kadar birikir; hızla geçilen sayfa sayılmaz.
@@ -2683,24 +2740,26 @@ window.Kuran = (function () {
   function say() {
     clearInterval(sayT); sayT = setInterval(() => {
       if (!cur) return clearInterval(sayT); if (document.hidden || S().qVird === false || !root.classList.contains("active")) return;
-      const k = seen(), n = cur.n, sy = root.querySelector(`.q-a[data-v="${k}"]`).closest(".q-sy"), key = n + ":" + sy.dataset.p, g = ctx.today(); if (!S().qOk || S().qOk.d !== g) { S().qOk = { d: g, p: {}, t: 0 }; oku = {}; } if (S().qOk.p[key]) return;
-      const o = oku[key] = oku[key] || { sn: 0, son: false }; o.sn++; const e = root.querySelector(`.q-a[data-v="${sy.dataset.b}"]`); if (e.getBoundingClientRect().bottom < root.getBoundingClientRect().bottom - 60) o.son = true;
-      if (!o.son) return; const p = +sy.dataset.p, P = ctx.H.sayfa.p, ilk = +sy.querySelector(".q-a").dataset.v, u = uzun(off[n - 1] + ilk, off[n - 1] + +sy.dataset.b + 1); if (o.sn < Math.max(5, u * .022 * (window.__okuHiz || 1))) return;
+      const k = seen(), n = cur.n, tek = !!root.querySelector(".q-tek"), el = tek ? root.querySelector(".q-a") : root.querySelector(`.q-a[data-v="${k}"]`); if (!el) return; const sy = el.closest(".q-sy"), key = tek ? "p" + sy.dataset.p : n + ":" + sy.dataset.p, g = ctx.today(); if (!S().qOk || S().qOk.d !== g) { S().qOk = { d: g, p: {}, t: 0 }; oku = {}; } if (S().qOk.p[key]) return;
+      const o = oku[key] = oku[key] || { sn: 0, son: false }; o.sn++; const as = sy.querySelectorAll(".q-a"), e = as[as.length - 1]; if (e.getBoundingClientRect().bottom < root.getBoundingClientRect().bottom - 60) o.son = true;
+      if (!o.son) return; const p = +sy.dataset.p, P = ctx.H.sayfa.p, u = tek ? uzun(P[p - 1], P[p] || 6237) : uzun(off[n - 1] + +as[0].dataset.v, off[n - 1] + +sy.dataset.b + 1); if (o.sn < Math.max(5, u * .022 * (window.__okuHiz || 1))) return;
       S().qOk.p[key] = 1; const once = Math.floor(S().qOk.t + .03); S().qOk.t += u / uzun(P[p - 1], P[p] || 6237); const f = Math.floor(S().qOk.t + .03) - once; ctx.save(); if (f > 0) ctx.sayfaOkundu(f);
     }, 1000);
   }
   // ekranda en üstte görünen ayet
-  function seen() { const top = root.getBoundingClientRect().top + 130; for (const a of root.querySelectorAll(".q-a")) if (a.getBoundingClientRect().bottom > top) return +a.dataset.v; return 1; }
+  function seen() { if (root.querySelector(".q-tek")) return cur.v; const top = root.getBoundingClientRect().top + 130; for (const a of root.querySelectorAll(".q-a")) if (a.getBoundingClientRect().bottom > top) return +a.dataset.v; return 1; }
   function to(v, smooth, tekrar = 3) { const a = root.querySelector(`.q-a[data-v="${v}"]`); if (!a) return; if (!smooth && tekrar) requestAnimationFrame(() => to(v, false, tekrar - 1)); const d = a.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 130; root.scrollTo({ top: d, behavior: smooth ? "smooth" : "instant" }); }
   function play(n, from) { ctx.playItems(items(n, from), data[n - 1][1]); }
   function mark(follow) {
-    if (!root || !cur) return; root.querySelectorAll(".q-a.on").forEach((a) => a.classList.remove("on"));
-    if (!playing || playing.s !== cur.n) return; const a = root.querySelector(`.q-a[data-v="${playing.v}"]`); if (!a) return; a.classList.add("on"); if (follow) to(playing.v, true);
+    if (!root || !cur) return; root.querySelectorAll(".q-a.on").forEach((a) => a.classList.remove("on")); if (!playing) return;
+    const tek = !!root.querySelector(".q-tek"), bulA = () => root.querySelector(`.q-a[data-s="${playing.s}"][data-v="${playing.v}"]`); let a = bulA();
+    if (!a && tek && follow && playing.s && data) { const p = sayfaNo(playing.s, playing.v); if (p === sayfaNo(cur.n, cur.v) + 1) { cevir(p, { n: playing.s, v: playing.v }); a = bulA(); } } // dinlerken sayfa kendiliğinden çevrilir
+    if (!a) return; a.classList.add("on"); if (tek) { cur = { n: playing.s, v: playing.v }; ust(); } else if (follow) to(playing.v, true);
   }
   function onState(s) { const it = (s.playing || s.paused) && !s.file ? s.it : null, k = it && it.key, old = playing && playing.key; playing = it; if (k !== old) mark(!!it); }
-  function back() { if (!cur) return false; cur = null; root.onscroll = null; root.classList.remove("q-acik"); list(); root.scrollTop = 0; return true; }
+  function back() { if (!cur) return false; cur = null; root.onscroll = null; root.ontouchstart = root.ontouchend = null; root.classList.remove("q-acik"); list(); root.scrollTop = 0; return true; }
   const ad = (q) => (data ? data[q.s - 1][1] : q.ad || "");
-  return { ad, render, open, back, onState, load, items, isReading: () => !!cur };
+  return { kagit, imSvg, panel, panelBagla, ad, render, open, back, onState, load, items, isReading: () => !!cur };
 })();
 </script>
 <script>// Namaz: şehre göre vakitler (çevrimdışı hesap), kişisel takip, tesbihat
@@ -3527,6 +3586,71 @@ window.Akis = (function () {
   return { render, vakit, agac, reset: () => (gun = "") };
 })();
 
+// Riyâzü's-Sâlihîn: konulara göre okuma, yer imi, kaldığın yer. Metinler HadeethEnc.com'dan değiştirilmeden gelir (veri/riyaz-uret.py).
+window.Riyaz = (function () {
+  let d = null, yuk = null, root, c, bol = null, T = 0, sn = {};
+  const K = () => window.Kuran, S = () => c.S, IM = () => (S().rIm = S().rIm || []);
+  const load = () => (d ? Promise.resolve(d) : yuk = yuk || fetch("riyaz.json").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((x) => (d = x)).catch((e) => { yuk = null; throw e; }));
+  const nerede = (no) => d.b.findIndex((b) => b.h.some((h) => h[0] === no));
+  const alt = (s) => (s.rLast ? `${s.rLast.ad}, ${s.rLast.no}. hadis` : "Konularına göre hadisler");
+  const kisa = (t) => { t = t.replace(/\s+/g, " ").trim(); return t.length > 90 ? t.slice(0, 88).replace(/\s\S*$/, "") + "…" : t; };
+  function render(v, ctx) {
+    root = v; c = ctx; if (bol !== null && d) return oku(bol);
+    v.innerHTML = `<div class="page">${c.seg}<div class="hk-load">Yükleniyor…</div></div>`; load().then(() => (bol !== null ? oku(bol) : liste())).catch(() => { v.innerHTML = `<div class="page">${c.seg}<p class="about">Kitap yüklenemedi. İnternetini kontrol edip yeniden dene.</p></div>`; });
+  }
+  const fold = (t) => t.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/ı/g, "i");
+  function liste() {
+    const l = S().rLast, im = IM(), top = d.b.reduce((a, b) => a + b.h.length, 0), e = c.esc;
+    root.innerHTML = `<div class="page">${c.seg}
+      ${l ? `<button class="q-last" data-no="${l.no}"><small>Kaldığın yer</small><b>${e(l.ad)} · ${l.no}. hadis</b><span>Devam et ›</span></button>` : ""}
+      ${im.length ? `<div class="q-iml"><small>Yer imlerin</small>${im.slice(0, 5).map((x) => `<div><button data-no="${x.no}">${K().imSvg}<b>${e(x.ad)}</b><span>${x.no}. hadis</span></button><button data-sil="${x.no}" aria-label="Yer imini sil">×</button></div>`).join("")}</div>` : ""}
+      <input class="q-find" type="search" placeholder="Hadislerde ara: komşu, sabır, 13…" aria-label="Hadislerde ara"><div class="q-list ry-l"></div>
+      <p class="about">İmam Nevevî'nin eserindeki 1896 hadisten Türkçe çevirisi serbestçe yayımlanan ${top} tanesi burada. Numaralar eserdeki sıradır, konu başlıkları kısaltılmıştır. Çeviri ve açıklamalar: <a href="https://hadeethenc.com/tr" target="_blank" rel="noopener">HadeethEnc.com</a>, sürüm ${e(d.surum)} (${e(d.tarih.slice(0, 10))}), değiştirilmeden.</p></div>`;
+    const inp = root.querySelector("input"), ul = root.querySelector(".ry-l");
+    const ciz = () => {
+      const f = fold(inp.value.trim()); if (!f) { ul.innerHTML = d.b.map((b, i) => `<button data-b="${i}"><i>${i + 1}</i><span><b>${e(b.ad)}</b><small>${b.h.length} hadis</small></span></button>`).join(""); return; }
+      const out = []; for (const b of d.b) for (const h of b.h) if (String(h[0]) === f || fold(b.ad).includes(f) || fold(h[4]).includes(f)) { out.push(`<button data-no="${h[0]}"><i>${h[0]}</i><span><b class="ry-b">${e(kisa(h[2]))}</b><small>${e(b.ad)}</small></span></button>`); if (out.length >= 60) break; }
+      ul.innerHTML = out.join("") || `<p class="about">Bu aramayla bir hadis bulunamadı.</p>`;
+    };
+    let t; inp.oninput = () => { clearTimeout(t); t = setTimeout(ciz, 160); }; ciz();
+    root.onclick = (ev) => { const b = ev.target.closest("button"); if (!b || bol !== null) return; if (b.dataset.sil) { const i = IM().findIndex((x) => x.no === +b.dataset.sil); IM().splice(i, 1); c.save(); return liste(); } if (b.dataset.no) return ac(+b.dataset.no); if (b.dataset.b) { bol = +b.dataset.b; oku(bol); } };
+  }
+  const ac = (no) => load().then(() => { bol = nerede(no); oku(bol, no); });
+  function imKoy(no) {
+    const l = IM(), i = l.findIndex((x) => x.no === no), a = root.querySelector(`[data-h="${no}"]`); if (i >= 0) l.splice(i, 1); else l.unshift({ no, ad: d.b[bol].ad });
+    if (a) a.classList.toggle("im", i < 0); c.save(); c.haptic(10); c.toast(i < 0 ? `${no}. hadise yer imi kondu` : "Yer imi kaldırıldı");
+  }
+  function oku(i, no) {
+    const b = d.b[i], e = c.esc, k = K().kagit(), qf = Math.max(17, Math.round((S().qFont || 26) * .88)), mf = S().qMealF || 15;
+    root.classList.add("q-acik"); root.onclick = null;
+    root.innerHTML = `<div class="page q-read ry k-${k} ${S().qKalin ? "kalin" : ""}" style="--qf:${qf}px;--mf:${mf + 1}px">
+      <div class="q-bar"><button class="q-back" aria-label="Konular">‹</button><div><b>${e(b.ad)}</b><small>${b.h.length} hadis</small></div><button class="q-set" aria-label="Yazı ve zemin">Aa</button></div>
+      <div class="q-vs">${b.h.map((h) => `<article data-h="${h[0]}" class="${IM().some((x) => x.no === h[0]) ? "im q-a" : "q-a"}"><div class="ry-n"><span>${h[0]}. hadis</span><button class="q-im" aria-label="Yer imi">${K().imSvg}</button></div><p class="ry-t">${e(h[4])}</p><p class="q-ar">${e(h[3])}</p><p class="ry-k">${e([h[8], h[7]].filter(Boolean).map((x) => x.replace(/^\[|\]$/g, "")).join(" · "))}</p>
+        <details><summary>Açıklama</summary><p>${e(h[5])}</p>${h[6] ? `<b>Çıkarılacak dersler</b><p>${e(h[6])}</p>` : ""}<a href="https://hadeethenc.com/tr/browse/hadith/${h[1]}" target="_blank" rel="noopener">HadeethEnc.com'da aç ↗</a></details></article>`).join("")}</div>
+      <div class="q-nav">${i > 0 ? `<button data-go="${i - 1}">‹ Önceki konu</button>` : "<span></span>"}${i < d.b.length - 1 ? `<button data-go="${i + 1}">Sonraki konu ›</button>` : ""}</div>
+      <p class="about">Çeviri: HadeethEnc.com, sürüm ${e(d.surum)}.</p></div>${K().panel({ qf: S().qFont || 26, mf, kisa: true })}`;
+    const q = (x) => root.querySelector(x);
+    q(".q-back").onclick = back; q(".q-nav").onclick = (ev) => { const x = ev.target.closest("[data-go]"); if (x) { bol = +x.dataset.go; oku(bol); } };
+    q(".q-vs").onclick = (ev) => { if (ev.target.closest(".q-im")) imKoy(+ev.target.closest("[data-h]").dataset.h); };
+    K().panelBagla(root, c, { deger: (al, x) => q(".q-read").style.setProperty(al === "qFont" ? "--qf" : "--mf", (al === "qFont" ? Math.max(17, Math.round(x * .88)) : x + 1) + "px") });
+    const git = (z = 3) => { const a = no && q(`[data-h="${no}"]`); if (!a) return; root.scrollTop += a.getBoundingClientRect().top - root.getBoundingClientRect().top - 124; if (z) requestAnimationFrame(() => git(z - 1)); };
+    root.scrollTop = 0; git(); yaz(no || b.h[0][0]);
+    let t; root.onscroll = () => { clearTimeout(t); t = setTimeout(() => bol !== null && yaz(ust()), 250); }; say();
+  }
+  const ust = () => { const y = root.getBoundingClientRect().top + 130; for (const a of root.querySelectorAll("[data-h]")) if (a.getBoundingClientRect().bottom > y) return +a.dataset.h; return d.b[bol].h[0][0]; };
+  const yaz = (no) => { S().rLast = { no, ad: d.b[bol].ad }; c.save(); };
+  // Okunan hadisi "Hadis okuma" virdine yazar (uzunluğuna göre birkaç saniye ekranda kaldıysa, günde bir kez)
+  function say() {
+    clearInterval(T); T = setInterval(() => {
+      if (bol === null) return clearInterval(T); if (document.hidden || S().qVird === false || !root.classList.contains("active")) return;
+      const g = c.today(); if (!S().rOk || S().rOk.d !== g) { S().rOk = { d: g, p: [] }; sn = {}; }
+      const R = root.getBoundingClientRect(); for (const a of root.querySelectorAll("[data-h]")) { const r = a.getBoundingClientRect(), no = +a.dataset.h; if (r.bottom < R.top + 130) continue; if (r.top > R.bottom - 160) break; if (S().rOk.p.includes(no)) continue; sn[no] = (sn[no] || 0) + 1; const u = a.querySelector(".ry-t").textContent.length; if (sn[no] >= Math.max(4, u * .035) * (window.__okuHiz || 1)) { S().rOk.p.push(no); c.save(); c.hadisOkundu(); } break; }
+    }, 1000);
+  }
+  function back() { if (bol === null) return false; bol = null; clearInterval(T); root.onscroll = null; root.classList.remove("q-acik"); liste(); root.scrollTop = 0; return true; }
+  return { render, alt, ac, back, load, acik: () => bol !== null };
+})();
+
 // İbadet sayfası: kitaplar üstte (Kur'an ayrı ve en başta), altında namaz ve vird. Sade kalsın; süs eşya eklenmez.
 window.Raf = (function () {
   let c, el, T;
@@ -3548,7 +3672,7 @@ window.Raf = (function () {
       <button class="ib-k" data-r="kuran">${kitap("kb-kuran", kuranKapak, kuranIc)}<span><b>Kur'an-ı Kerim</b><small data-a="kuran">${c.esc(a.kuran)}</small><em>${c.S.qLast ? "Devam et" : "Oku"}</em></span></button>
       <div class="ib-2">${R ? `<button data-r="riyaz">${kitap("kb-riyaz", kapak(["رياض", "الصالحين"]))}<span><b>Riyâzü's-Sâlihîn</b><small>${c.esc(R.alt(c.S))}</small></span></button>` : ""}<button data-r="dua">${kitap("kb-dua", kapak(["الدعاء"]))}<span><b>Dualar</b><small>Oku, dinle, âmin de</small></span></button></div>
       <div class="ib-l">${satir("namaz", "Namaz", c.esc(a.namaz), 'data-a="namaz"')}${satir("tesbihat", "Namaz tesbihatı", "Adım adım, sayarak")}${satir("vird", "Virdim", a.vird, 'data-a="vird"')}</div></div>`;
-    v.onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return; const r = b.dataset.r; if (r === "kuran") return kuranAc(b); c.haptic(8); r === "tesbihat" ? c.tesbihat() : c.go(r); };
+    v.onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return; const r = b.dataset.r; if (r === "kuran") return kuranAc(b); c.haptic(8); if (r === "tesbihat") return c.tesbihat(); c.go(r); if (r === "riyaz" && c.S.rLast) R.ac(c.S.rLast.no); };
     clearInterval(T); T = setInterval(() => { if (!v.classList.contains("active")) return; const y = alt(); v.querySelectorAll("[data-a]").forEach((x) => (x.textContent = y[x.dataset.a])); }, 20000);
   }
   // Kapak aralanır, sonra kaldığın yer açılır
@@ -3895,7 +4019,7 @@ window.Raf = (function () {
   $("#v-dua").addEventListener("click", (e) => { const b = e.target.closest("[data-his]"); if (b) { e.stopPropagation(); openHis(b.dataset.his); } }, true);
 
   // ───────── sekmeler ─────────
-  const IB = [["namaz", "Namaz"], ["kuran", "Kur'an"], ["vird", "Virdim"], ["dua", "Dualar"]], isIb = (v) => IB.some((x) => x[0] === v);
+  const IB = [["namaz", "Namaz"], ["kuran", "Kur'an"], ["vird", "Virdim"], ["dua", "Dualar"], ["riyaz", "Riyâzü's-Sâlihîn"]], isIb = (v) => IB.some((x) => x[0] === v);
   const ibSeg = (k) => `<div class="ib-b"><button data-go="raf" aria-label="Rafa dön">‹</button><h1>${(IB.find((x) => x[0] === (k || S.ibSub)) || IB[0])[1]}</h1></div>`;
   const curView = () => ($(".view.active") || { id: "v-feed" }).id.slice(2);
   let navSt = [];
@@ -3911,10 +4035,10 @@ window.Raf = (function () {
     $$(".view").forEach((x) => x.classList.toggle("active", x.id === "v-" + v));
     
     if (ciz[v] && !(tam && v === "feed")) ciz[v]();
-    const vv = $("#v-" + v); if (vv && v !== "feed" && !(v === "kuran" && Kuran.isReading())) vv.scrollTop = 0;
+    const vv = $("#v-" + v); if (vv && v !== "feed" && !(v === "kuran" && Kuran.isReading()) && !(v === "riyaz" && Riyaz.acik())) vv.scrollTop = 0;
     updateMe();
   }
-  const ciz = { raf: () => Raf.render($("#v-raf"), { tesbihat: () => Namaz.tesbihat(ibCtx()), vird: () => { const l = activeWirds(); return [l.filter((w) => wirdVal(w) >= w.target).length, l.length]; }, S, esc, haptic, dayPct, today, go }), feed: () => Akis.render($("#v-feed"), akCtx()), namaz: () => Namaz.render($("#v-namaz"), ibCtx()), kuran: () => Kuran.render($("#v-kuran"), ibCtx()), kissa: () => renderKissa(), oyun: () => renderOyunlar(), vird: () => renderVird(), dua: () => renderDua(), bahce: () => renderBahce(), halka: () => renderHalka() };
+  const ciz = { raf: () => Raf.render($("#v-raf"), { tesbihat: () => Namaz.tesbihat(ibCtx()), vird: () => { const l = activeWirds(); return [l.filter((w) => wirdVal(w) >= w.target).length, l.length]; }, S, esc, haptic, dayPct, today, go }), feed: () => Akis.render($("#v-feed"), akCtx()), namaz: () => Namaz.render($("#v-namaz"), ibCtx()), kuran: () => Kuran.render($("#v-kuran"), ibCtx()), riyaz: () => Riyaz.render($("#v-riyaz"), { ...ibCtx(), esc }), kissa: () => renderKissa(), oyun: () => renderOyunlar(), vird: () => renderVird(), dua: () => renderDua(), bahce: () => renderBahce(), halka: () => renderHalka() };
   $$(".tab").forEach((t) => t.addEventListener("click", () => { const v = t.dataset.v, a = $(".view.active"); if (t.classList.contains("active") && a.scrollTop > 40) return a.scrollTo({ top: 0, behavior: "smooth" }); go(v); }));
   // ───────── yana kaydırınca yan sayfa ─────────
   const YAN = ["feed", "kissa", "raf", "oyun", "halka"].filter((v) => v !== "halka" || HALKA);
@@ -3940,7 +4064,8 @@ window.Raf = (function () {
   // Namaz ve Kur'an ekranlarının ortak bağlamı
   // Okunan Kur'an sayfasını vird listesindeki "sayfa" birimli Kur'an virdine yazar
   function sayfaOkundu(n) { const w = S.wirds.find((x) => x.id === "w-kuran") || S.wirds.find((x) => x.fz === "kuran" && x.unit === "sayfa"); if (!w) return addNur(n); logWird(w.id, n, true); toast(`${wirdVal(w)} sayfa okudun, virdine yazıldı`); celebrate(w); Akis.vakit(); }
-  const ibCtx = () => ({ sayfaOkundu, S, H, I, save, toast, sheet, haptic, mount, addZikr, today, dk, daysAgo, NATIVE, seg: ibSeg(), close: () => closeOv(), refresh: () => (curView() === "feed" ? Akis.vakit() : go("namaz", true)), schedule: () => scheduleReminders(), vakitBar, playItems, playTilavet });
+  function hadisOkundu() { const w = S.wirds.find((x) => x.id === "w-hadis"); addNur(1); if (!w) return; logWird(w.id, 1, true); if (wirdVal(w) <= w.target) toast(`${wirdVal(w)} hadis okudun, virdine yazıldı`); celebrate(w); Akis.vakit(); }
+  const ibCtx = () => ({ hadisOkundu, sayfaOkundu, S, H, I, save, toast, sheet, haptic, mount, addZikr, today, dk, daysAgo, NATIVE, seg: ibSeg(), close: () => closeOv(), refresh: () => (curView() === "feed" ? Akis.vakit() : go("namaz", true)), schedule: () => scheduleReminders(), vakitBar, playItems, playTilavet });
   function playItems(q, title) { if (!q.length) return; reciteEnd = null; curQ = q; curQTitle = title; curIdx = -1; Sound.playQueue(q, { title }, reciter()); }
   function playTilavet(id) { const x = H.tilavet.find((t) => t.id === id); if (!x) return; if (x.url) return Sound.playFile(x.url, { title: x.n, reciter: x.by }); recite(x.sura ? { sura: x.sura } : x.refs, x.n); }
   // Geri: açık pencere → açık oyun/hikâye → sûre → önceki ekran → akış. Hiçbiri yoksa false.
@@ -3948,6 +4073,7 @@ window.Raf = (function () {
     const sh = $("#sheet"); if (sh.classList.contains("show")) { $(".sh-bg", sh).click(); return true; }
     if (ov.classList.contains("show")) { closeOv(); return true; }
     if (curView() === "kuran" && Kuran.back()) return true;
+    if (curView() === "riyaz" && Riyaz.back()) return true;
     if (curView() === "feed") return false;
     go(navSt.pop() || "feed", true); return true;
   }
