@@ -620,7 +620,9 @@ html[data-theme=day] .btn:not(.ghost){background:linear-gradient(135deg,#d9a642,
 .po-i{width:100%;display:flex;align-items:center;gap:14px;padding:18px;text-align:left}.po-i i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800}.po-i b{font-size:17px;line-height:1.35}.po-i.on i{background:var(--gold);color:#2a1e08}.po-i.on b{opacity:.65}
 .po-s{width:100%;display:flex;align-items:center;gap:13px;padding:16px 18px;text-align:left}.po-s i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1e08}.po-s i svg{width:20px;height:20px}.po-s b{font-family:var(--serif);font-size:19px}.po-s u{margin-left:auto;display:flex;align-items:center;gap:3px;text-decoration:none}.po-s q{width:3px;border-radius:3px;background:var(--gold2);opacity:.7;quotes:none;animation:dalga 1.3s ease-in-out infinite alternate}@keyframes dalga{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
 .po-o1{width:100%;display:flex;align-items:center;gap:13px;padding:16px 18px;text-align:left}.po-o1 i{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:23px;font-weight:700;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1e08}.po-o1 b{font-size:17px}.po-o1 em{margin-top:1px}.po-o1 strong{margin-left:auto;color:var(--gold2)}
-.po-d{font-family:var(--serif);font-size:19px;line-height:1.45;margin:4px 0 0}
+.po-k{display:flex;align-items:center;gap:10px;margin-bottom:10px}.po-k span{flex:1;min-width:0}.po-k b{display:block;font-size:14.5px}.po-b .po-k small{margin:0}.po-k button{min-width:44px;height:44px;margin:-6px -8px -6px 0;padding:0 8px;color:var(--muted);font-size:14px}.ak-yz{margin-top:22px}
+.yz{margin-top:12px}.yz textarea{width:100%;resize:none;font:inherit;font-size:16px;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.yz i{font-style:normal}.yz-l{max-height:46vh;overflow:auto;margin-top:8px}.yz-l button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 4px;text-align:left;border-bottom:1px solid var(--line)}.yz-l span{flex:1}.yz-l b,.yz-l small{display:block}.yz-l small{color:var(--muted);font-size:12.5px}.yz-l em{font-style:normal;font-weight:700;font-size:14px;color:var(--gold2)}
+.po-d{overflow-wrap:anywhere;font-family:var(--serif);font-size:19px;line-height:1.45;margin:4px 0 0}
 /* nasıl hissediyorsun */
 .g-stage.his{margin-top:calc(58px + var(--safe-t));padding-top:6px}
 .his-w{max-width:560px;margin:0 auto}.his-w h2{font-family:var(--serif);font-size:30px;margin:0 0 4px}.his-w>p{margin:0 0 14px}.his-w>h3{font-family:var(--serif);font-size:19px;margin:22px 0 10px}
@@ -2387,7 +2389,7 @@ window.Daily = (function () {
 // Aydınlatma ile açık rıza AYRI metinlerdir (Aydınlatma Tebliği m.5/1-f; KVKK Kurulu 2026/347 sayılı İlke Kararı). Birleştirme.
 // Metin değişirse V artırılır; kullanıcıdan yeniden onay istenir.
 window.Hukuk = (function () {
-  const V = "2026-12-24c", TARIH = "24 Aralık 2026";
+  const V = "2026-12-24d", TARIH = "24 Aralık 2026";
   const AD = "Salih Bilgin Mısırlı"; // Veri sorumlusu
   const MAIL = "riyazlabstech@gmail.com";
   const m = `<a href="mailto:${MAIL}">${MAIL}</a>`;
@@ -2403,7 +2405,7 @@ window.Hukuk = (function () {
     <table><tr><th>Veri</th><th>Amaç</th><th>Hukuki sebep</th></tr>
     <tr><td>Rastgele hesap kimliği, oturum anahtarı, rumuz, avatar, görünürlük tercihlerin</td><td>Hesabını tanımak, seni Halka'da seçtiğin adla göstermek</td><td>Sözleşmenin ifası (KVKK m.5/2-c); topluluğun dini niteliği nedeniyle açık rıza (m.6/3-a)</td></tr>
     <tr><td>Günlük toplamlar: zikir, nur, bulmaca puanı ve süresi, bahçe, vird yüzdesi; oyun sonuçların</td><td>Sıralamalar</td><td>Açık rıza (m.6/3-a)</td></tr>
-    <tr><td>Dua isteklerin, paylaşımların, tepkilerin, âminlerin, halka üyeliklerin, ortak hedef ve hatim katkıların</td><td>Topluluk özelliklerini çalıştırmak</td><td>Açık rıza (m.6/3-a)</td></tr>
+    <tr><td>Dua isteklerin, yazdığın mesajlar, paylaşımların, tepkilerin, âminlerin, halka üyeliklerin, ortak hedef ve hatim katkıların</td><td>Topluluk özelliklerini çalıştırmak</td><td>Açık rıza (m.6/3-a)</td></tr>
     <tr><td>Çevrim içi yarışa girersen: rumuzun, avatarın, labirentteki yerin ve süren</td><td>Aynı odadaki oyunculara anlık göstermek. Kaydedilmez</td><td>Açık rıza (m.6/3-a)</td></tr>
     <tr><td>Şikâyetlerin ve engellediklerin</td><td>Topluluğu güvenli tutmak</td><td>Meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç)</td></tr>
     <tr><td>Verdiğin onayların tarihi ve metin sürümü</td><td>Onayı ispatlayabilmek</td><td>Hukuki yükümlülük (m.5/2-ç)</td></tr>
@@ -2411,13 +2413,13 @@ window.Hukuk = (function () {
     <p>Bu veriler dini inancın hakkında fikir verebilir. Kanun bunları “özel nitelikli kişisel veri” sayar, bu yüzden Halka'ya katılırken ayrıca açık rızanı isteriz. Gerçek ad, e-posta, telefon, konum, rehber ve fotoğraf istemeyiz. Namaz takibin ve nasıl hissettiğine dair seçimlerin Halka'ya katılsan da gönderilmez.</p>
     <h3>4. Nasıl toplanır</h3><p>Uygulamada senin yazdığın ve seçtiğin bilgilerden, kullanım sırasında otomatik olarak elektronik ortamda.</p>
     <h3>5. Kimlere aktarılır</h3>
-    <ul><li><b>Diğer Halka üyeleri:</b> rumuzun, avatarın, puanların ve paylaşımların. İstersen “Gizli bir kul” olarak görünürsün; dua istekleri başlangıçta isimsizdir.</li>
+    <ul><li><b>Diğer Halka üyeleri:</b> rumuzun, avatarın, puanların, mesajların ve paylaşımların; bunlar üyelerin ana sayfa akışında da görünür. İstersen “Gizli bir kul” olarak görünürsün; dua istekleri başlangıçta isimsizdir.</li>
     <li><b>Supabase Inc.:</b> veritabanı ve canlı yarış bağlantısı. Veriler Almanya'daki (Frankfurt) sunucularda tutulur; bu, yurt dışına aktarım demektir (m.9).</li>
     <li><b>Ses sunucuları (islamic.network, everyayah.com):</b> yalnızca sen bir tilavet başlatınca ses dosyası oradan gelir ve IP adresini görebilirler. Biz onlara başka bilgi vermeyiz.</li>
     <li><b>Yetkili kurumlar:</b> yalnızca kanunen zorunlu olduğunda.</li></ul>
     <p>Verilerin satılmaz, reklam için kullanılmaz.</p>
     <h3>6. Ne kadar saklanır</h3>
-    <ul><li>Çevrim içi yarış mesajları: hiç saklanmaz.</li><li>Dua istekleri: 30 gün, sonra silinir.</li><li>Halka haberleri: 14 gün, sonra silinir.</li><li>Oyun sonuçları: 90 gün. Günlük toplamlar: 1 yıl.</li><li>Şikâyet kayıtları: 6 ay.</li><li>Profilin: hesabını silene kadar. İki yıl hiç kullanılmayan hesap silinir.</li></ul>
+    <ul><li>Çevrim içi yarış mesajları: hiç saklanmaz.</li><li>Dua istekleri: 30 gün, sonra silinir.</li><li>Halka haberleri ve mesajlar: 14 gün, sonra silinir.</li><li>Oyun sonuçları: 90 gün. Günlük toplamlar: 1 yıl.</li><li>Şikâyet kayıtları: 6 ay.</li><li>Profilin: hesabını silene kadar. İki yıl hiç kullanılmayan hesap silinir.</li></ul>
     <h3>7. Hakların (KVKK m.11)</h3>
     <p>Verinin işlenip işlenmediğini öğrenme, bilgi isteme, amacına uygun kullanılıp kullanılmadığını ve kime aktarıldığını öğrenme, düzeltilmesini, silinmesini ve bunun aktarılan kişilere bildirilmesini isteme, otomatik analizle aleyhine çıkan sonuca itiraz etme ve zararının giderilmesini isteme hakkın var.</p>
     <p>Verilerini uygulamadan indirebilir ve hesabını anında silebilirsin: <b>Profil › Gizlilik ve verilerim</b>. Diğer talepler için ${m} adresine yaz; en geç 30 gün içinde ücretsiz yanıtlarız. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu'na şikâyet edebilirsin.</p>` };
@@ -2425,7 +2427,7 @@ window.Hukuk = (function () {
   D.riza = { t: "Açık Rıza Metni", k: "Yalnızca Halka'ya katılmak istersen", h: `
     <p>Aydınlatma Metni'nde anlatılan çerçevede, ${AD || "Sekîne uygulamasının geliştiricisi"} tarafından:</p>
     <h3>1. Özel nitelikli verilerin işlenmesi</h3>
-    <p>Rumuzumun, avatarımın, günlük zikir, vird, nur, bahçe ve oyun toplamlarımın, dua isteklerimin, paylaşımlarımın, halka üyeliklerimin ve ortak hedeflere katkılarımın, girersem çevrim içi yarıştaki rumuz, avatar ve konumumun, dini inancım hakkında bilgi verebilecek nitelikte olduğunu bilerek, Halka topluluğunun çalışması ve sıralamalar için işlenmesine ve diğer üyelere gösterilmesine,</p>
+    <p>Rumuzumun, avatarımın, günlük zikir, vird, nur, bahçe ve oyun toplamlarımın, dua isteklerimin, mesajlarımın, paylaşımlarımın, halka üyeliklerimin ve ortak hedeflere katkılarımın, girersem çevrim içi yarıştaki rumuz, avatar ve konumumun, dini inancım hakkında bilgi verebilecek nitelikte olduğunu bilerek, Halka topluluğunun çalışması ve sıralamalar için işlenmesine ve diğer üyelere gösterilmesine,</p>
     <h3>2. Yurt dışında saklanması</h3>
     <p>Bu verilerin, veritabanı hizmeti veren Supabase Inc.'in Almanya'daki sunucularında saklanmasına ve bu amaçla yurt dışına aktarılmasına</p>
     <p>özgür irademle açık rıza veriyorum.</p>
@@ -2930,7 +2932,7 @@ window.Community = (function () {
   const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   // Kullanıcının onayladığı metin sürümü; güncel değilse sunucuya hiçbir veri gönderilmez
   const RKEY = "sekine.riza", rizaOk = () => ls.get(RKEY, null) === window.Hukuk.V;
-  const ERR = { profil_yok: "Önce Halka'ya katılmalısın", rumuz_uygun_degil: "Bu rumuz kullanılamaz (2-24 harf, uygun bir ifade seç)", icerik_uygun_degil: "Metinde bağlantı, telefon numarası ya da uygunsuz bir ifade var", gunluk_sinir: "Bugünlük sınıra ulaştın, yarın yine", uzunluk: "Metin 5-280 karakter olmalı", kod_yok: "Bu kodla bir halka bulunamadı", uye_degil: "Önce bu halkaya katıl", sinir: "Sınıra ulaşıldı", engelli: "Hesabın kısıtlandı", miktar: "Katkı 1 ile 10.000 arasında olmalı", ad_uygun_degil: "Bu ad kullanılamaz", bitti: "Bu hareketin süresi doldu", giris_yok: "Oturum açılamadı" };
+  const ERR = { profil_yok: "Önce Halka'ya katılmalısın", rumuz_uygun_degil: "Bu rumuz kullanılamaz (2-24 harf, uygun bir ifade seç)", icerik_uygun_degil: "Metinde bağlantı, telefon numarası ya da uygunsuz bir ifade var", gunluk_sinir: "Bugünlük sınıra ulaştın, yarın yine", uzunluk: "Metin çok kısa ya da çok uzun", kod_yok: "Bu kodla bir halka bulunamadı", uye_degil: "Önce bu halkaya katıl", sinir: "Sınıra ulaşıldı", engelli: "Hesabın kısıtlandı", miktar: "Katkı 1 ile 10.000 arasında olmalı", ad_uygun_degil: "Bu ad kullanılamaz", bitti: "Bu hareketin süresi doldu", giris_yok: "Oturum açılamadı" };
   const errMsg = (e) => { const m = String((e && e.message) || e); for (const k in ERR) if (m.includes(k)) return ERR[k]; return /fetch|network|Failed/i.test(m) ? "Bağlantı kurulamadı" : "Bir sorun oldu"; };
   const cleanOk = (t) => { const low = String(t).toLocaleLowerCase("tr"); if (/(https?:\/\/|www\.|\.com|\.net|\.org|@[a-z0-9])/.test(low)) return false; if (/(\d[\s.\-]?){7,}/.test(t)) return false; return true; };
 
@@ -2977,6 +2979,7 @@ window.Community = (function () {
       { id: 2, body: "Babamızı kaybettik. Rabbim mekânını cennet eylesin, bize de sabır versin.", amin: 63, created_at: D(20), u: null },
     ];
     let feed = [
+      { id: 10, u: 9, kind: "mesaj", ref: "mesaj", body: "Bugün zor bir gündü ama iki rekât namaz iyi geldi. Siz de bir nefes alın kardeşler.", created_at: D(.4), r: [7, 3, 2] },
       { id: 9, u: 0, kind: "basari", ref: "vird", created_at: D(.5), r: [6, 2, 1] },
       { id: 8, u: 3, kind: "paylasim", ref: "card:a9456", created_at: D(1), r: [4, 9, 7] },
       { id: 7, u: 5, kind: "basari", ref: "hikaye:st-yusuf", created_at: D(2), r: [8, 1, 3] },
@@ -3024,8 +3027,10 @@ window.Community = (function () {
       report: () => {},
       block_author: (a) => { if (a.p_kind === "dua") prayers = prayers.filter((p) => p.id !== a.p_id); else feed = feed.filter((f) => f.id !== a.p_id); },
       unblock_all: () => {},
-      post_feed: (a) => { feed.unshift({ id: Date.now(), u: "me", kind: a.p_kind, ref: a.p_ref, n: a.p_n, created_at: new Date().toISOString(), r: [0, 0, 0] }); return 1; },
-      list_feed: () => feed.map((f) => { const u = f.u === "me" ? { name: me ? me.name : "Sen", avatar: me ? me.avatar : {} } : pub(users[f.u]); return { id: f.id, kind: f.kind, ref: f.ref, n: f.n, created_at: f.created_at, name: f.u !== "me" && users[f.u] && users[f.u].hidden ? "Bir kul" : u.name, avatar: u.avatar, mine: f.u === "me", r1: f.r[0], r2: f.r[1], r3: f.r[2], my_r: f.my || null }; }),
+      post_feed: (a) => { feed.unshift({ id: Date.now(), u: "me", kind: a.p_kind, ref: a.p_ref, n: a.p_n, created_at: new Date().toISOString(), r: [0, 0, 0] }); return feed[0].id; },
+      post_message: (a) => { const b = (a.p_body || "").trim(); if (b.length < 5 || b.length > 200) throw new Error("uzunluk"); if (!cleanOk(b)) throw new Error("icerik_uygun_degil"); const id = Date.now(); feed.unshift({ id, u: "me", kind: "mesaj", ref: "mesaj", body: b, created_at: new Date().toISOString(), r: [0, 0, 0] }); return id; },
+      delete_feed: (a) => { feed = feed.filter((f) => !(f.id === a.p_id && f.u === "me")); },
+      list_feed: () => feed.map((f) => { const u = f.u === "me" ? { name: me ? me.name : "Sen", avatar: me ? me.avatar : {} } : pub(users[f.u]); return { id: f.id, kind: f.kind, ref: f.ref, n: f.n, body: f.body, created_at: f.created_at, name: f.u !== "me" && users[f.u] && users[f.u].hidden ? "Bir kul" : u.name, avatar: u.avatar, mine: f.u === "me", r1: f.r[0], r2: f.r[1], r3: f.r[2], my_r: f.my || null }; }),
       react: (a) => { const f = feed.find((x) => x.id === a.p_id); if (!f) return; if (f.my) f.r[f.my - 1]--; f.my = a.p_r || null; if (f.my) f.r[f.my - 1]++; },
       list_teams: () => teams,
       join_team: (a) => { const t = teams.find((x) => x.id === a.p_id); if (t && !t.joined) { t.joined = true; t.members++; } },
@@ -3093,7 +3098,7 @@ window.Community = (function () {
   async function share(ref) {
     if (me && !rizaOk()) { reconsent(); return false; }
     if (!me) { ctx.toast("Paylaşmak için önce Halka'ya katıl"); return false; }
-    try { await call("post_feed", { p_kind: "paylasim", p_ref: ref, p_n: null }); ctx.toast("Halkada paylaşıldı ✦"); return true; } catch (e) { ctx.toast(errMsg(e)); return false; }
+    try { const id = await call("post_feed", { p_kind: "paylasim", p_ref: ref, p_n: null }); ctx.toast("Akışta paylaşıldı"); if (ctx.akisaDustu) ctx.akisaDustu({ id, tur: "paylasim", ref, name: me.name, avatar: me.avatar, mine: true }); return true; } catch (e) { ctx.toast(errMsg(e)); return false; }
   }
 
   // ───────── yardımcılar ─────────
@@ -3102,7 +3107,8 @@ window.Community = (function () {
   const ZFOR = { salavat: "salavat", istigfar: "estagfirullah", tevhid: "tevhid", hasbunallah: "hasbunallah", yunus: "yunus" };
   function feedText(f) {
     const H = ctx.H;
-    if (f.kind === "paylasim") return "bir kart paylaştı";
+    if (f.kind === "mesaj") return "bir mesaj bıraktı";
+    if (f.kind === "paylasim") return f.ref.startsWith("dua:") ? "bir dua paylaştı" : "bir kart paylaştı";
     if (f.kind === "hareket") return f.ref.startsWith("cuz:") ? `ortak hatimde ${f.ref.split(":")[1]}. cüzü bitirdi` : `ortak bir harekete ${fmt(f.n)} katkı ekledi`;
     if (f.ref === "vird") return "bugünkü virdini tamamladı";
     if (f.ref === "bulmaca") return `günün bulmacalarından ${f.n || "?"}/30 puan aldı`;
@@ -3156,8 +3162,8 @@ window.Community = (function () {
     const top3 = (pod || []).filter((r) => r.rnk <= 3).slice(0, 3);
     body.innerHTML = `${top3.length ? `<div class="section-t">Bugünün öne çıkanları</div><div class="podium">${[1, 0, 2].map((k) => top3[k] ? `<div class="pd pd${k + 1}">${Avatars.svg(top3[k].avatar, k === 0 ? 62 : 50)}<b>${esc(top3[k].name)}</b><small>${fmt(top3[k].val)} zikir</small><span>${k + 1}</span></div>` : "").join("")}</div>` : ""}
       <div class="section-t">Halkadan haberler</div>
-      <div class="hk-feed">${(items || []).map((f) => `<div class="hk-item" data-id="${f.id}"><div class="hk-ih">${Avatars.svg(f.avatar, 38)}<div><b>${esc(f.name)}</b> <span>${esc(feedText(f))}</span><small>${ago(f.created_at)} önce</small></div>${!f.mine && f.kind === "paylasim" ? `<button class="hk-more" data-rep="${f.id}" aria-label="Şikâyet et">⋯</button>` : ""}</div>
-        ${f.kind === "paylasim" ? sharedPreview(f.ref) : ""}
+      <div class="hk-feed">${(items || []).map((f) => `<div class="hk-item" data-id="${f.id}"><div class="hk-ih">${Avatars.svg(f.avatar, 38)}<div><b>${esc(f.name)}</b> <span>${esc(feedText(f))}</span><small>${ago(f.created_at)} önce</small></div>${f.kind === "paylasim" || f.kind === "mesaj" ? (f.mine ? `<button class="hk-more" data-fdel="${f.id}">Sil</button>` : `<button class="hk-more" data-rep="${f.id}" aria-label="Şikâyet et">⋯</button>`) : ""}</div>
+        ${f.kind === "paylasim" ? sharedPreview(f.ref) : f.kind === "mesaj" ? `<div class="hk-prev"><p>${esc(f.body)}</p></div>` : ""}
         <div class="hk-reacts">${[[1, "Mâşâallah"], [2, "Âmin"], [3, "Kalbe dokundu"]].map(([r, n]) => `<button data-r="${r}" class="${f.my_r === r ? "on" : ""}">${n} <i>${f["r" + r] || ""}</i></button>`).join("")}</div></div>`).join("") || `<p class="about">Henüz haber yok. İlk adımı sen at.</p>`}</div>`;
     body.querySelectorAll(".hk-item").forEach((el) => {
       const id = +el.dataset.id;
@@ -3168,6 +3174,7 @@ window.Community = (function () {
         try { await call("react", { p_id: id, p_r: was ? 0 : r }); } catch (e) { ctx.toast(errMsg(e)); }
       });
       const rp = el.querySelector("[data-rep]"); if (rp) rp.onclick = () => confirmReport("akis", id, el);
+      const fd = el.querySelector("[data-fdel]"); if (fd) fd.onclick = async () => { try { await call("delete_feed", { p_id: id }); el.remove(); } catch (e) { ctx.toast(errMsg(e)); } };
     });
   }
   function confirmReport(kind, id, el) {
@@ -3176,6 +3183,46 @@ window.Community = (function () {
       card.querySelector("[data-x]").onclick = close;
       card.querySelector("[data-ok]").onclick = async () => { try { await call("report", { p_kind: kind, p_id: id }); el.style.opacity = .4; ctx.toast("Bildirimin alındı, teşekkürler"); } catch (e) { ctx.toast(errMsg(e)); } close(); };
       card.querySelector("[data-blk]").onclick = async () => { try { await call("block_author", { p_kind: kind, p_id: id }); await call("report", { p_kind: kind, p_id: id }).catch(() => {}); el.remove(); ctx.toast("Engellendi. Bu kişinin paylaşımlarını artık görmeyeceksin."); } catch (e) { ctx.toast(errMsg(e)); } close(); };
+    });
+  }
+
+  // Ana sayfadaki akışa düşenler: dua istekleri, mesajlar, paylaşılan dua ve kartlar (en yeni önce, sırayla)
+  async function akis() {
+    const [d, f] = await Promise.all([call("list_prayers", { p_before: null, p_limit: 30 }), call("list_feed", { p_before: null, p_limit: 50 })]);
+    const a = (d || []).filter((x) => !x.mine && !x.did_amin).map((x) => ({ id: x.id, tur: "dua", body: x.body, name: x.name, avatar: x.avatar, say: x.amin }));
+    const b = (f || []).filter((x) => !x.mine && !x.my_r && (x.kind === "mesaj" || (x.kind === "paylasim" && sharedPreview(x.ref)))).map((x) => ({ id: x.id, tur: x.kind, ref: x.ref, body: x.body, name: x.name, avatar: x.avatar, say: +x.r1 }));
+    const out = []; while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); } return out;
+  }
+  const sil = (q) => (q.tur === "dua" ? call("delete_prayer", { p_id: q.id }) : call("delete_feed", { p_id: q.id }));
+  const tepki = (q) => (q.tur === "dua" ? call("say_amin", { p_id: q.id }) : call("react", { p_id: q.id, p_r: 1 }));
+
+  // Akışa yazma penceresi
+  function yazPenceresi() {
+    if (!me || !rizaOk()) return editProfile();
+    const f = (s) => String(s || "").toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f'’]/g, ""), T = {
+      dua: ["Dua isteği", 280, "Ne için dua istiyorsun?"], mesaj: ["Mesaj", 200, "Kardeşlerine bir söz bırak"], hazir: ["Dua ya da kart"] }; let t = "dua"; const yazi = {};
+    ctx.sheet(`<div class="sh-h"><div><b>Akışa gönder</b><small>Halka'daki herkes görür</small></div></div><div class="seg">${Object.keys(T).map((k) => `<button data-t="${k}">${T[k][0]}</button>`).join("")}</div><div class="yz"></div>`, (c, close) => {
+      const g = c.querySelector(".yz");
+      const ciz = () => {
+        c.querySelectorAll("[data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+        if (t === "hazir") {
+          const L = ctx.H.duas.map((d) => ["dua:" + d.id, d.title, "Dua"]).concat((ctx.S.saved || []).filter((i) => ctx.CARD[i]).map((i) => ["card:" + i, ctx.CARD[i].hl || ctx.CARD[i].title, "Kaydettiğin kart"]));
+          g.innerHTML = `<input class="q-find" type="search" placeholder="Dua ara"><div class="yz-l"></div>`; const i = g.querySelector("input"), l = g.querySelector(".yz-l");
+          const d = () => (l.innerHTML = L.filter((x) => f(x[1]).includes(f(i.value))).map((x) => `<button data-ref="${x[0]}"><span><b>${esc(x[1])}</b><small>${x[2]}</small></span><em>Gönder</em></button>`).join("") || `<p class="about">Bulunamadı</p>`); i.oninput = d; d();
+          l.onclick = async (e) => { const b = e.target.closest("[data-ref]"); if (!b || b.disabled) return; b.disabled = true; if (await share(b.dataset.ref)) close(); else b.disabled = false; };
+          return;
+        }
+        const [, sinir, ip] = T[t];
+        g.innerHTML = `<textarea maxlength="${sinir}" rows="4" placeholder="${ip}">${esc(yazi[t] || "")}</textarea>${t === "dua" ? `<label class="hk-chk"><input type="checkbox" checked><span>İsimsiz gönder</span></label>` : `<p class="about">${me.hidden ? "“Bir kul” olarak görünür." : "Rumuzunla görünür: " + esc(me.name)}</p>`}<div class="row" style="justify-content:space-between"><span class="about">Ad, telefon, adres yazma. <i>0/${sinir}</i></span><button class="btn sm">Gönder</button></div>`;
+        const tx = g.querySelector("textarea"), n = g.querySelector("i"), b = g.querySelector(".btn"), say = () => { yazi[t] = tx.value; n.textContent = tx.value.length + "/" + sinir; }; tx.oninput = say; say();
+        b.onclick = async () => {
+          const y = tx.value.trim(), tur = t, ad = tur === "mesaj" || !g.querySelector("[type=checkbox]").checked; if (y.length < 5) return ctx.toast("Biraz daha yaz (en az 5 harf)"); if (!cleanOk(y)) return ctx.toast(ERR.icerik_uygun_degil);
+          b.disabled = true;
+          try { const id = await (tur === "dua" ? call("post_prayer", { p_body: y, p_anon: !ad }) : call("post_message", { p_body: y })); close(); ctx.toast(tur === "dua" ? "Dua isteğin akışa düştü" : "Mesajın akışa düştü"); if (ctx.akisaDustu) ctx.akisaDustu({ id, tur, body: y, name: ad ? me.name : null, avatar: ad ? me.avatar : null, mine: true }); }
+          catch (e) { b.disabled = false; ctx.toast(errMsg(e)); }
+        };
+      };
+      c.querySelector(".seg").onclick = (e) => { const b = e.target.closest("[data-t]"); if (b) { t = b.dataset.t; ciz(); } }; ciz();
     });
   }
 
@@ -3441,7 +3488,7 @@ window.Community = (function () {
   async function gameTop(g, n) { if (LIVE && !me) return []; return call("game_board", { p_game: g, p_limit: n }); }
   async function submitGame(d, g, sc, sec) { if (!me || !rizaOk()) return; return call("submit_game", { p_day: d, p_game: g, p_score: sc, p_sec: sec }); }
   async function summary() { if (LIVE && !me) return null; return call("daily_summary"); }
-  return { acik: ACIK, kanal, gameTop, submitGame, me: () => me, myRanks, editProfile, flush, top, summary, render, touch, milestone, share, joined: () => !!me && rizaOk(), leave, exportMe, prayers: (n) => call("list_prayers", { p_before: null, p_limit: n }), amin: (id) => call("say_amin", { p_id: id }), live: LIVE, setCtx: (c) => (ctx = c), openTab: (t) => (tab = t) };
+  return { acik: ACIK, kanal, gameTop, submitGame, me: () => me, myRanks, editProfile, flush, top, summary, render, touch, milestone, share, joined: () => !!me && rizaOk(), leave, exportMe, akis, sil, tepki, yazPenceresi, sharedPreview, sikayet: (q, el) => confirmReport(q.tur === "dua" ? "dua" : "akis", q.id, el), errMsg, live: LIVE, setCtx: (c) => (ctx = c), openTab: (t) => (tab = t) };
 })();
 </script>
 <script>// "Nasıl hissediyorsun?": seçime göre ayet, hadis, dua, zikir, kıssa. Seçimler kaydedilmez ve hiçbir yere gönderilmez.
@@ -3522,7 +3569,7 @@ window.His = (function () {
 window.Akis = (function () {
   let c, el, list, gun = "", no = 0, tur = 0, sayac = {}, gor, son;
   // Bir resimli, iki üç yazılı gönderi. Yeni tür eklemeden önce düşün: çok çeşit akışı karıştırıyor.
-  const SIRA = ["ayet", "hikaye", "hadis", "halka", "dua", "ayet", "kissa", "ses", "hadis", "halka", "oyun", "ayet", "hikaye", "hadis", "iyilik", "dua", "kissa"];
+  const SIRA = ["ayet", "halka", "hikaye", "hadis", "dua", "halka", "ayet", "kissa", "ses", "hadis", "halka", "oyun", "ayet", "hikaye", "hadis", "iyilik", "dua", "kissa"];
   const IYILIK = ["Birine “Allah razı olsun” de", "Annene ya da babana bugün bir kez sarıl veya onu ara", "Yolda bir şeyi kaldır, kimsenin ayağına takılmasın", "Kapının önüne kuşlar için su koy", "Küs olduğun birine ilk selamı sen ver", "Bir kardeşin için o bilmeden dua et", "Küçük bir sadaka ver", "Bugün kimsenin arkasından konuşma", "Birine güler yüz göster", "Sofrayı sen topla", "Bir hastaya geçmiş olsun de", "Borcun varsa bir kısmını öde, yoksa bir ihtiyacı gider", "Komşuna selam ver", "Bir saat telefona bakma", "İçinden geçen iyi sözü sahibine söyle", "Birine yer ver", "Bir çocuğu sevindir", "Kızdığın birini içinden affet", "Suyu israf etme, abdestte musluğu kıs", "Bugün yalan söyleme, şakayla bile", "Kaybettiğin bir yakının için Fâtiha oku", "Ev halkına bugün bir işte yardım et"];
   const SES = ["94:1+94:2+94:3+94:4+94:5+94:6+94:7+94:8", "13:28", "93:1+93:2+93:3+93:4+93:5", "2:286", "39:53", "112:1+112:2+112:3+112:4", "2:255", "65:3", "59:22+59:23+59:24"], SESAD = ["İnşirâh Sûresi", "Ra'd 28", "Duhâ 1-5", "Bakara 286", "Zümer 53", "İhlâs Sûresi", "Âyetü'l-Kürsî", "Talâk 3", "Haşr 22-24"];
   const O = ["kelime", "yol", "labirent", "kimbu", "tamamla"];
@@ -3537,6 +3584,17 @@ window.Akis = (function () {
   }
   const al = (t) => { const l = havuz[t]; return l[s(t) % l.length]; };
   const bar = (id, ses, ek = "") => `<div class="po-a">${id ? `<button data-a="kaydet" class="${c.S.saved.includes(id) ? "on" : ""}" aria-label="Kaydet">${c.S.saved.includes(id) ? c.I.heartF : c.I.heart}</button>` : ""}${ses ? `<button data-a="dinle" aria-label="Dinle">${c.I.play}</button>` : ""}<span></span>${ek}</div>`;
+
+  // Halka'dan gelenler: dua isteği, mesaj, paylaşılan dua ya da kart. Beş dakikada bir tazelenir.
+  let hal = null, halT = 0, cikan = new Set();
+  const halkadan = () => { if (!hal || Date.now() - halT > 3e5) { halT = Date.now(); hal = c.Community.akis(); hal.catch(() => (hal = null)); } return hal; };
+  function halkaKart(a, q) {
+    const { esc } = c, kim = q.name || "İsimsiz bir kardeşin", dua = q.tur === "dua"; a._x = q;
+    a.innerHTML = `<div class="po-b"><div class="po-k">${window.Avatars.svg(q.avatar || { i: "gizli", b: "gece" }, 34)}<span><b>${esc(kim)}${q.mine ? " (sen)" : ""}</b><small>${dua ? "dua istiyor" : q.tur === "mesaj" ? "bir mesaj bıraktı" : q.ref.startsWith("dua:") ? "bir dua paylaştı" : "bir kart paylaştı"}</small></span><button data-a="${q.mine ? "sil" : "sikayet"}" aria-label="${q.mine ? "Sil" : "Bildir ya da engelle"}">${q.mine ? "Sil" : "⋯"}</button></div>${q.tur === "paylasim" ? `<div data-a="paylasilan">${c.Community.sharedPreview(q.ref)}</div>` : `<p class="po-d">${esc(q.body)}</p>`}</div>
+      <div class="po-a"><span>${q.mine ? "Akışta, herkes görebilir" : q.say ? q.say + " kişi " + (dua ? "âmin dedi" : "beğendi") : dua ? "İlk âmini sen de" : ""}</span>${q.mine ? "" : `<button class="po-m" data-a="istek">${dua ? "Âmin" : "Mâşâallah"}</button>`}</div>`;
+  }
+  // Kendi gönderdiğin hemen listenin başında görünür
+  function dustu(q) { hal = null; if (!list) return; const a = document.createElement("article"); a.className = "post p-halka"; halkaKart(a, q); list.prepend(a); gor.observe(a); }
 
   function yaz(tip) {
     const { esc, I, S, H } = c, a = document.createElement("article"); a.className = "post p-" + tip; let x, h = "";
@@ -3559,8 +3617,8 @@ window.Akis = (function () {
       const d = S.daily[c.today()] || {}, k = O.find((g) => !(d[g] || {}).done && !(sayac.oy || []).includes(g)); if (!k) return yaz("hadis"); (sayac.oy = sayac.oy || []).push(k); const m = c.Daily.META[k];
       h = `<button class="po-o1" data-a="oyun" data-v="${k}"><i>${m.ic}</i><span><small>Günün bulmacası</small><b>${esc(m.t)}</b><em>${esc(m.s)}</em></span><strong>Oyna</strong></button>`;
     } else if (tip === "halka") {
-      if (!c.Community.joined()) return yaz("ayet"); h = `<div class="po-b"><small>Halka · dua isteği</small><p class="po-d">Yükleniyor…</p></div>`;
-      c.Community.prayers(12).then((l) => { const q = (l || []).filter((y) => !y.mine && !y.did_amin)[s("istek")]; if (!q) return a.remove(); a._x = q.id; a.innerHTML = `<div class="po-b"><small>Halka · dua isteği</small><p class="po-d">“${esc(q.body)}”</p><em>${esc(q.name || "İsimsiz bir kardeşin")}</em></div><div class="po-a"><span>${q.amin ? q.amin + " kişi âmin dedi" : "İlk âmini sen de"}</span><button class="po-m" data-a="istek">Âmin</button></div>`; }).catch(() => a.remove());
+      if (!c.Community.joined()) return yaz("ayet"); h = `<div class="po-b"><small>Halka</small><p class="po-d">Yükleniyor…</p></div>`; const an = (q) => q.tur + q.id;
+      halkadan().then((l) => { const q = l.find((y) => !cikan.has(an(y))); if (!q) return a.remove(); cikan.add(an(q)); halkaKart(a, q); }).catch(() => a.remove());
     }
     a.innerHTML = h; no++; return a;
   }
@@ -3594,15 +3652,18 @@ window.Akis = (function () {
       iyilik: () => { const l = c.S.iyi.l, i = l.indexOf(p._x); if (i >= 0) l.splice(i, 1); else { l.push(p._x); c.addNur(3, 1); c.toast("Allah kabul etsin"); } b.classList.toggle("on", i < 0); b.querySelector("i").textContent = i < 0 ? "✓" : ""; c.haptic(12); c.save(); },
       ses: () => c.recite(p._x[0], p._x[1]),
       dua: () => c.openDua(p.dataset.dua), duadinle: () => { c.duaDinle(c.DUA[p.dataset.dua]); }, amin: () => { c.duaRead(p.dataset.dua); b.textContent = "Kabul olsun"; b.disabled = true; },
-      istek: () => { b.disabled = true; b.textContent = "Âmin ♥"; c.haptic(12); c.Community.amin(p._x).catch(() => {}); c.addNur(2, 1); },
+      istek: () => { b.disabled = true; b.textContent = p._x.tur === "dua" ? "Âmin ♥" : "Mâşâallah ♥"; c.haptic(12); c.Community.tepki(p._x).catch(() => {}); c.addNur(2, 1); },
+      sikayet: () => c.Community.sikayet(p._x, p), yazgonder: () => c.Community.yazPenceresi(),
+      sil: () => { if (!b.dataset.s) { b.dataset.s = 1; b.textContent = "Silinsin mi?"; return; } c.Community.sil(p._x).then(() => { p.remove(); c.toast("Silindi"); }, (er) => c.toast(c.Community.errMsg(er))); },
+      paylasilan: () => { const [k, id] = p._x.ref.split(":"); k === "dua" ? c.openDua(id) : c.openCard(id); },
     }[b.dataset.a] || (() => {}))();
   }
   function render(v, ctx) {
     c = ctx; el = v; const k = c.today() + document.documentElement.dataset.theme;
     if (gun === k && el.firstChild) { vakit(); return; }
-    gun = k; no = 0; tur = 0; sayac = {}; hazirla();
+    gun = k; no = 0; tur = 0; hal = null; cikan = new Set(); sayac = {}; hazirla();
     if (gor) gor.disconnect(); if (son) son.disconnect();
-    el.innerHTML = `<div class="page ak">${bas()}<div class="ak-l"></div><div class="ak-s"></div></div>`; list = el.querySelector(".ak-l"); vakit();
+    el.innerHTML = `<div class="page ak">${bas()}${c.Community.acik ? `<button class="ak-v ak-yz" data-a="yazgonder">${c.I.edit || ""}<span>Dua iste, mesaj ya da dua paylaş</span><small>Yaz ›</small></button>` : ""}<div class="ak-l"></div><div class="ak-s"></div></div>`; list = el.querySelector(".ak-l"); vakit();
     // görünmeyen gönderinin animasyonu durur; 2 saniye bakılan kart okunmuş sayılır
     gor = new IntersectionObserver((es) => es.forEach((e) => { const p = e.target; p.classList.toggle("off", !e.isIntersecting); clearTimeout(p._t); if (e.intersectionRatio > .6 && p.dataset.id) p._t = setTimeout(() => c.gordu(c.CARD[p.dataset.id]), 2000); }), { root: el, threshold: [0, .6] });
     son = new IntersectionObserver((es) => { if (es[0].isIntersecting) doldur(); }, { root: el, rootMargin: "1600px 0px" });
@@ -3610,7 +3671,7 @@ window.Akis = (function () {
     ekle(3); doldur(); son.observe(el.querySelector(".ak-s")); el.onclick = tikla;
   }
   setInterval(vakit, 20000);
-  return { render, vakit, agac, reset: () => (gun = "") };
+  return { render, vakit, agac, dustu, reset: () => (gun = "") };
 })();
 
 // Riyâzü's-Sâlihîn: konulara göre okuma, yer imi, kaldığın yer. Metinler HadeethEnc.com'dan değiştirilmeden gelir (veri/riyaz-uret.py).
@@ -4155,7 +4216,7 @@ window.Raf = (function () {
       sure($("[data-ld]", c), async () => { const V = plug("Vakit"); if (V) V.stop().catch(() => {}); clearTimeout(saveT); localStorage.removeItem(KEY); location.reload(); });
     });
   }
-  const commCtx = () => ({ law, onProfile: () => { updateMe(); if ($("#v-bahce").classList.contains("active")) renderBahce(); }, H, S, save, toast, haptic, sheet, CARD, DUA, today, stats: commStats, duaRead: () => { bump(S.duaDay, today()); S.duaN++; addNur(2, 1); } });
+  const commCtx = () => ({ law, akisaDustu: (q) => Akis.dustu(q), onProfile: () => { updateMe(); if ($("#v-bahce").classList.contains("active")) renderBahce(); }, H, S, save, toast, haptic, sheet, CARD, DUA, today, stats: commStats, duaRead: () => { bump(S.duaDay, today()); S.duaN++; addNur(2, 1); } });
   function renderHalka() { Community.render($("#v-halka"), commCtx()); }
   Community.setCtx(commCtx()); updateMe();
 
@@ -4612,7 +4673,7 @@ window.Raf = (function () {
     x.direction = "ltr";
     x.font = "bold 48px Amiri, serif"; x.fillStyle = "#e9c66d"; x.textAlign = "center"; x.fillText("Sekîne", W / 2, Hh - 112); x.font = "26px system-ui"; x.fillStyle = "#b9b6d8"; x.fillText("Huzur Kartları", W / 2, Hh - 76);
     const url = c.toDataURL("image/png");
-    mount(); ov.innerHTML = `<div class="ov-top"><button class="xbtn" id="ovx">${I.x}</button><div class="t">Paylaşım görseli</div></div><div class="share-wrap"><img src="${url}" alt="Paylaşım görseli"><p class="about">${NATIVE ? "" : "Görsele basılı tutarak kaydedebilirsin."}</p><div class="row" style="justify-content:center">${NATIVE ? `<button class="btn" id="shNative">Paylaş</button>` : ""}${HALKA ? `<button class="btn ghost" id="shHalka">Halkada paylaş</button>` : ""}<button class="btn ghost" id="shTxt">Metni kopyala</button></div></div>`;
+    mount(); ov.innerHTML = `<div class="ov-top"><button class="xbtn" id="ovx">${I.x}</button><div class="t">Paylaşım görseli</div></div><div class="share-wrap"><img src="${url}" alt="Paylaşım görseli"><p class="about">${NATIVE ? "" : "Görsele basılı tutarak kaydedebilirsin."}</p><div class="row" style="justify-content:center">${NATIVE ? `<button class="btn" id="shNative">Paylaş</button>` : ""}${HALKA ? `<button class="btn ghost" id="shHalka">Akışta paylaş</button>` : ""}<button class="btn ghost" id="shTxt">Metni kopyala</button></div></div>`;
     ov.style.background = "#05070f";
     $("#ovx").onclick = closeOv;
     if (HALKA) $("#shHalka").onclick = async () => { const ref = CARD[it.id] ? "card:" + it.id : DUA[it.id] ? "dua:" + it.id : null; if (!ref) return toast("Bu içerik halkada paylaşılamıyor"); if (!Community.joined()) { closeOv(); go("halka"); return toast("Paylaşmak için önce Halka'ya katıl"); } if (await Community.share(ref)) $("#shHalka").disabled = true; };
