@@ -2453,6 +2453,7 @@ window.Hukuk = (function () {
 
   D.gizlilik = { t: "Gizlilik Politikası", k: "Kısa ve açık hâli", h: `
     <p><b>Kısaca:</b> Halka'ya katılmazsan hiçbir kişisel verin cihazından çıkmaz. Katılırsan yalnızca rumuzun, avatarın ve uygulama içi sayılarınla paylaşımların saklanır. Reklam yok, takip aracı yok, veri satışı yok.</p>
+    <p><b>Google Play sürümü:</b> Halka bu sürümde şimdilik kapalıdır. Hesap açılmaz, sunucumuza hiçbir veri gönderilmez, kişisel veri toplanmaz. Aşağıda Halka için yazılanlar yalnızca Halka'nın açık olduğu web sürümü için geçerlidir.</p>
     <h3>Cihazında kalanlar</h3><p>Zikir, vird, namaz takibi, nasıl hissettiğine dair seçimler, şehir, notlar, kaydedilenler, rozetler, ayarlar. Uygulamayı silersen bunlar da silinir. Yedekleme kapalıdır; bu bilgiler Google hesabına da kopyalanmaz.</p>
     <h3>İzinler</h3><ul><li><b>Bildirim:</b> yalnızca sen hatırlatma veya vakit bildirimi açarsan. Bildirimler telefonunda kurulur.</li><li><b>İnternet:</b> tilavet ve Halka için.</li><li><b>Ön planda çalışma:</b> tilavetin ekran kapalıyken sürmesi için.</li></ul><p>Konum, kamera, mikrofon, rehber ve dosya izni istenmez.</p>
     <h3>Halka verileri</h3><p>Veriler şifreli bağlantıyla (HTTPS) taşınır. Veritabanı doğrudan erişime kapalıdır; her istek kimlik denetiminden geçer. Ayrıntılar Aydınlatma Metni'ndedir.</p>
@@ -2832,7 +2833,8 @@ window.Avatars = (function () {
 
 window.Community = (function () {
   const cfg = window.SEKINE_CONFIG || {};
-  const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
+  const ACIK = cfg.halka !== false; // config.js › halka:false ise topluluk hiç görünmez ve sunucuya istek gitmez
+  const LIVE = !!(ACIK && cfg.supabaseUrl && cfg.supabaseAnonKey);
   const SKEY = "sekine.sb", PKEY = "sekine.halka";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -2975,8 +2977,8 @@ window.Community = (function () {
     let bagli = false; await ac(); bagli = true;
     return { gonder: (m) => yolla("broadcast", { type: "broadcast", event: "m", payload: m }), kapat: () => { bitti = true; yolla("phx_leave", {}); clearInterval(nabiz); ws.close(); } };
   }
-  let ctx = null, me = ls.get(PKEY, null), tab = "akis", lbMetric = "puzzle", lbPeriod = "gun", lbTeams = false, syncT = null, lastSync = "";
-  const call = (fn, args) => API.rpc(fn, args);
+  let ctx = null, me = ACIK ? ls.get(PKEY, null) : null, tab = "akis", lbMetric = "puzzle", lbPeriod = "gun", lbTeams = false, syncT = null, lastSync = "";
+  const call = (fn, args) => (ACIK ? API.rpc(fn, args) : Promise.reject(new Error("halka_kapali")));
 
   async function loadMe() {
     try { const m = await call("get_me"); me = m && m.name ? m : null; ls.set(PKEY, me); } catch (e) { if (LIVE && !Live.sess) me = null; }
@@ -3349,7 +3351,7 @@ window.Community = (function () {
   async function gameTop(g, n) { if (LIVE && !me) return []; return call("game_board", { p_game: g, p_limit: n }); }
   async function submitGame(d, g, sc, sec) { if (!me || !rizaOk()) return; return call("submit_game", { p_day: d, p_game: g, p_score: sc, p_sec: sec }); }
   async function summary() { if (LIVE && !me) return null; return call("daily_summary"); }
-  return { kanal, gameTop, submitGame, me: () => me, myRanks, editProfile, flush, top, summary, render, touch, milestone, share, joined: () => !!me && rizaOk(), leave, exportMe, prayers: (n) => call("list_prayers", { p_before: null, p_limit: n }), amin: (id) => call("say_amin", { p_id: id }), live: LIVE, setCtx: (c) => (ctx = c), openTab: (t) => (tab = t) };
+  return { acik: ACIK, kanal, gameTop, submitGame, me: () => me, myRanks, editProfile, flush, top, summary, render, touch, milestone, share, joined: () => !!me && rizaOk(), leave, exportMe, prayers: (n) => call("list_prayers", { p_before: null, p_limit: n }), amin: (id) => call("say_amin", { p_id: id }), live: LIVE, setCtx: (c) => (ctx = c), openTab: (t) => (tab = t) };
 })();
 </script>
 <script>// "Nasıl hissediyorsun?": seçime göre ayet, hadis, dua, zikir, kıssa. Seçimler kaydedilmez ve hiçbir yere gönderilmez.
@@ -3857,7 +3859,9 @@ window.Akis = (function () {
   const ibSeg = () => `<div class="seg2" role="tablist">${IB.map(([k, n]) => `<button data-go="${k}" class="${S.ibSub === k ? "on" : ""}">${n}</button>`).join("")}</div>`;
   const curView = () => ($(".view.active") || { id: "v-feed" }).id.slice(2);
   let navSt = [];
+  const HALKA = Community.acik; // topluluk kapalıysa ona ait her düğme ve yazı gizlenir
   function go(v, back, tam) { // tam: kaydırmayla gelindi, sayfa zaten çizili
+    if (v === "halka" && !HALKA) v = "feed";
     if (v === "ibadet") v = isIb(S.ibSub) ? S.ibSub : "namaz";
     if (isIb(v)) { S.ibSub = v; save(); }
     const from = curView();
@@ -3873,7 +3877,8 @@ window.Akis = (function () {
   const ciz = { feed: () => Akis.render($("#v-feed"), akCtx()), namaz: () => Namaz.render($("#v-namaz"), ibCtx()), kuran: () => Kuran.render($("#v-kuran"), ibCtx()), kissa: () => renderKissa(), oyun: () => renderOyunlar(), vird: () => renderVird(), dua: () => renderDua(), bahce: () => renderBahce(), halka: () => renderHalka() };
   $$(".tab").forEach((t) => t.addEventListener("click", () => { const v = t.dataset.v, a = $(".view.active"); if (t.classList.contains("active") && a.scrollTop > 40) return a.scrollTo({ top: 0, behavior: "smooth" }); go(v); }));
   // ───────── yana kaydırınca yan sayfa ─────────
-  const YAN = ["feed", "kissa", "namaz", "kuran", "vird", "dua", "oyun", "halka"];
+  const YAN = ["feed", "kissa", "namaz", "kuran", "vird", "dua", "oyun", "halka"].filter((v) => v !== "halka" || HALKA);
+  if (!HALKA) $$(".tab[data-v=halka], #v-halka").forEach((e) => e.remove());
   { const M = $("main"); let d = null;
     const kilit = (t) => { for (let e = t; e && e !== M; e = e.parentElement) { if (e.matches("input,textarea,select,[data-noswipe]")) return true; if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX) && !e.classList.contains("view")) return true; } return false; };
     const birak = (hiz) => { const x = d; d = null; if (!x || !x.on) return; const W = M.clientWidth, git = x.kom && (Math.abs(x.dx) > W * .28 || Math.abs(hiz) > .45) && Math.sign(x.dx) === x.yon; const el = [x.a, x.kom && $("#v-" + x.kom)].filter(Boolean);
@@ -3965,7 +3970,7 @@ window.Akis = (function () {
   function privacy() {
     const m = Community.me && Community.me();
     sheet(`<div class="sh-h"><div><b>Gizlilik ve verilerim</b><small>${m ? "Halka verilerin Almanya'daki sunucuda, geri kalanı bu cihazda" : "Bütün verilerin yalnızca bu cihazda"}</small></div></div>
-      <div class="lawlist">${Hukuk.SIRA.map((k) => `<button data-law="${k}"><b>${esc(Hukuk.D[k].t)}</b><small>${esc(Hukuk.D[k].k)}</small></button>`).join("")}</div>
+      <div class="lawlist">${Hukuk.SIRA.filter((k) => HALKA || !["aydinlatma", "riza"].includes(k)).map((k) => `<button data-law="${k}"><b>${esc(Hukuk.D[k].t)}</b><small>${esc(Hukuk.D[k].k)}</small></button>`).join("")}</div>
       <div class="set-row"><span>Verilerimi indir<br><small class="about">${m ? "Cihazdaki ve Halka'daki" : "Cihazdaki"} bütün verilerin tek dosyada</small></span><button class="btn sm ghost" data-ex>İndir</button></div>
       ${m ? `<div class="set-row"><span>Rızamı geri çek / hesabımı sil<br><small class="about">Halka'daki bütün verilerin hemen silinir. Cihazdakiler kalır.</small></span><button class="btn sm ghost" data-lv>Sil</button></div>` : ""}
       <div class="set-row" style="border:0"><span>Bu cihazdaki verileri sil<br><small class="about">Sayaçlar, virdler, namaz takibi, ayarlar</small></span><button class="btn sm ghost" data-ld>Sil</button></div>
@@ -3993,17 +3998,17 @@ window.Akis = (function () {
     const done = keys.filter((k) => dd[k] && dd[k].done).length, sc = dailyScore(), gs = gameStreak();
     v.innerHTML = `<div class="page">
       <div class="oy-head"><h1>Oyunlar</h1><span class="oy-streak">${I.flame}<b>${gs}</b> gün</span></div>
-      <p class="lead" style="margin-bottom:12px">Her gün 3-5 dakika. Bütün halka aynı bulmacaları çözüyor. Yeni bulmacalar <b id="oyCd">--:--:--</b> sonra.</p>
+      <p class="lead" style="margin-bottom:12px">Her gün 3-5 dakika.${HALKA ? " Bütün halka aynı bulmacaları çözüyor." : ""} Yeni bulmacalar <b id="oyCd">--:--:--</b> sonra.</p>
       <div class="oy-score panel"><div class="vh-ring" style="width:112px;height:112px">${bigRingSVG(sc / 30, 112)}<b style="font-size:26px">${sc}<small style="font-size:13px;color:var(--muted)">/30</small></b></div>
-        <div class="oy-score-i"><b>Günün skoru</b><small>${done}/${keys.length} oyun · ⏱ ${mmss(totalSec())}</small><div id="oyRank" class="oy-rank">${Community.joined() ? "Sıralama yükleniyor…" : `<button class="btn sm" data-goto="halka">Sıralamaya katıl ›</button>`}</div></div></div>
+        <div class="oy-score-i"><b>Günün skoru</b><small>${done}/${keys.length} oyun · ⏱ ${mmss(totalSec())}</small><div id="oyRank" class="oy-rank">${!HALKA ? "" : Community.joined() ? "Sıralama yükleniyor…" : `<button class="btn sm" data-goto="halka">Sıralamaya katıl ›</button>`}</div></div></div>
       <div class="section-t">Bugünün bulmacaları</div>
       <div class="oy-list">${keys.map((k) => { const m = Daily.META[k], st = dd[k]; return `<button class="oy-g ${st && st.done ? "done" : ""}" data-daily="${k}"><span class="oy-ic" style="background:${GCOL[k]}">${m.ic}</span><span class="oy-t"><b>${esc(m.t)}</b><small>${st && st.done ? `Çözüldü · ${(S.dscore[today()] || {})[k] ?? 0}/${H.dailyMax[k]} puan · ⏱ ${mmss(st.sec || 0)}` : esc(m.s) + " · " + GTIME[k]}</small></span><span class="oy-go">${st && st.done ? "✓" : "Oyna"}</span></button>`; }).join("")}</div>
       <div class="section-t">Oyun arası</div>
       <button class="oy-party" data-game="taslama"><span>${Taslama.kapak()}</span><b>Taşla!</b><small>Kaçan vesveseyi vur · tek kişilik</small><em>Oyna</em></button>
-      <button class="oy-party ys" data-game="yaris"><span><svg viewBox="0 0 92 70"><circle cx="46" cy="32" r="27" fill="#ffd36b" opacity=".45"/><path d="M46 8c9 11 7 19 0 19s-9-8 0-19z" fill="#e8862e"/><path d="M33 42a13 13 0 0 1 26 0z" fill="#e9b04a"/><path d="M35 42h22l-4 15H39z" fill="#8a5a22"/><path d="M36 60h20" stroke="#8a5a22" stroke-width="4" stroke-linecap="round"/></svg></span><b>Kandil Yarışı</b><small>Arkadaşlarınla çevrim içi · 2-4 kişi</small><em>Oyna</em></button>
-      <div class="section-t">Bugünün sıralaması</div>
+      ${!HALKA ? "" : `<button class="oy-party ys" data-game="yaris"><span><svg viewBox="0 0 92 70"><circle cx="46" cy="32" r="27" fill="#ffd36b" opacity=".45"/><path d="M46 8c9 11 7 19 0 19s-9-8 0-19z" fill="#e8862e"/><path d="M33 42a13 13 0 0 1 26 0z" fill="#e9b04a"/><path d="M35 42h22l-4 15H39z" fill="#8a5a22"/><path d="M36 60h20" stroke="#8a5a22" stroke-width="4" stroke-linecap="round"/></svg></span><b>Kandil Yarışı</b><small>Arkadaşlarınla çevrim içi · 2-4 kişi</small><em>Oyna</em></button>`}
+      ${!HALKA ? "" : `<div class="section-t">Bugünün sıralaması</div>
       <div class="chips" id="oyTabs"><button class="zchip ${S.oyTab ? "" : "on"}" data-ot="">Toplam</button>${keys.map((k) => `<button class="zchip ${S.oyTab === k ? "on" : ""}" data-ot="${k}">${esc(Daily.META[k].t)}</button>`).join("")}</div>
-      <div id="oyTop"><div class="hk-load">Yükleniyor…</div></div>
+      <div id="oyTop"><div class="hk-load">Yükleniyor…</div></div>`}
       <div class="section-t">Küçük sahneler</div>
       <div class="games">${["kandil", "yagmur", "kuyu", "bulut"].map((g) => { const d = H.games.find((x) => x.game === g); return `<button class="gcard" data-game="${g}">${gamePreview(g)}<div><b>${esc(d.title)}</b><small>${esc(d.sub)}</small></div></button>`; }).join("")}</div>
     </div>`;
@@ -4018,7 +4023,7 @@ window.Akis = (function () {
   }
   const lbRows = (rows) => `<div class="lb">${rows.map((r) => `<div class="lb-row ${r.me ? "me" : ""}"><span class="lb-rk r${r.rnk}">${r.rnk}</span>${Avatars.svg(r.avatar, 34)}<span class="lb-n">${esc(r.name)}${r.me ? " <small>(sen)</small>" : ""}</span><b>${r.val}<small> puan${r.sec ? " · " + mmss(r.sec) : ""}</small></b></div>`).join("")}</div>`;
   async function fillBoard(el, g) {
-    if (!el) return; const tok = (el._t = (el._t || 0) + 1);
+    if (!el || !HALKA) return; const tok = (el._t = (el._t || 0) + 1);
     if (!Community.joined()) { el.innerHTML = `<p class="about">Sıralamayı görmek için bir rumuz seçmen yeterli.</p><button class="btn sm" data-goto="halka">Katıl</button>`; return; }
     el.innerHTML = `<div class="hk-load">Yükleniyor…</div>`;
     try { await Community.flush(); await sendScores(); const rows = g ? await Community.gameTop(g, 10) : await Community.top("puzzle", 10); if (el._t !== tok) return; el.innerHTML = rows && rows.length ? lbRows(rows) : `<p class="about">Bugün henüz kimse çözmedi. İlk sen ol.</p>`; }
@@ -4031,7 +4036,7 @@ window.Akis = (function () {
   }
   function gameResult(g) {
     if (!ov.classList.contains("show")) return; const st = (S.daily[today()] || {})[g] || {}, nx = Object.keys(Daily.META).find((k) => !((S.daily[today()] || {})[k] || {}).done);
-    sheet(`<div class="sh-h"><div><b>${esc(Daily.META[g].t)} · bugünün sıralaması</b><small>Puanın ${(S.dscore[today()] || {})[g] || 0}/${H.dailyMax[g]} · süren ${mmss(st.sec || 0)}</small></div></div><div class="gr-b"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sm ghost" data-x>Sonucu gör</button>${nx ? `<button class="btn sm" data-n>Sıradaki: ${esc(Daily.META[nx].t)}</button>` : ""}</div>`, (c, close) => {
+    sheet(`<div class="sh-h"><div><b>${esc(Daily.META[g].t)} · ${HALKA ? "bugünün sıralaması" : "tamam"}</b><small>Puanın ${(S.dscore[today()] || {})[g] || 0}/${H.dailyMax[g]} · süren ${mmss(st.sec || 0)}</small></div></div><div class="gr-b"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sm ghost" data-x>Sonucu gör</button>${nx ? `<button class="btn sm" data-n>Sıradaki: ${esc(Daily.META[nx].t)}</button>` : ""}</div>`, (c, close) => {
       const box = $(".gr-b", c); fillBoard(box, g); box.onclick = (e) => { if (e.target.closest("[data-goto]")) { close(); Community.editProfile(); } };
       $("[data-x]", c).onclick = close; const n = $("[data-n]", c); if (n) n.onclick = () => { close(); closeOv(); openDaily(nx); };
     });
@@ -4200,9 +4205,9 @@ window.Akis = (function () {
       S.wirds.forEach((w, i) => { if (!w.rem) return; const [hh, mm] = w.rem.split(":").map(Number); const fz = H.fazilet[w.fz || "custom"]; list.push({ id: 100 + i, title: "Vird vakti: " + w.name, body: fz ? fz.t.slice(0, 140) : "Az da olsa devamlı olan amel…", schedule: { on: { hour: hh, minute: mm }, allowWhileIdle: true } }); });
       if (S.eveRem) list.push({ id: 99, title: "Bugünkü virdin", body: "Kalpler ancak Allah'ı anmakla huzur bulur. Virdinden kalanlara bir göz at.", schedule: { on: { hour: 21, minute: 0 }, allowWhileIdle: true } });
       if (S.dayRem !== false) {
-        const AM = [["Günün bulmacaları hazır", "Bugünün kelimesi seni bekliyor. 3 dakikada halkanın önüne geç."], ["Hayırlı sabahlar", "“Hayırlarda yarışın.” (Bakara 148) Bugünkü bulmacalarda ilk sen ol."], ["Yeni gün, yeni sıralama", "Dünkü lider tablosu sıfırlandı. Yıldız Yolu ve Ayet Tamamla hazır."], ["Sabah zikri", "Sübhânallah, Elhamdülillah, Allâhu ekber. Tesbihatla başla, sonra bulmacalara geç."]];
-        const NOON = [["Öğle molası: 3 dakika", "Kim Bu? ve Kıssa Sırala seni bekliyor. Halka seni sıralamada arıyor."], ["Ağacın seni bekliyor", "Bir zikirle kalp ağacını sula; yaprakları solmasın."], ["Dua halkası", "Bir kardeşin dua bekliyor. “Âmin” de, melek sana da aynısını istesin."], ["Liderlik tablosu kızışıyor", "Bugün kaç kişi oynadı, sen kaçıncısın? Hemen bak."]];
-        const PM = [["Serini bozma", "Bugünkü oyunları bitirmeden günü kapatma. Seri devam etsin!"], ["Bugünkü virdin", "Az da olsa devamlı olan amel… Virdinden kalanlara bir göz at."], ["Gece olmadan", "Seyyidü'l-İstiğfâr'ı okudun mu? Akşam okuyana müjde var."], ["Günün kapanışı", "Bugün skorun ne oldu? Sonucunu halkada paylaş."]];
+        const AM = [["Günün bulmacaları hazır", "Bugünün kelimesi seni bekliyor. " + (HALKA ? "3 dakikada halkanın önüne geç." : "3 dakikanı ayır.")], ["Hayırlı sabahlar", "“Hayırlarda yarışın.” (Bakara 148)" + (HALKA ? " Bugünkü bulmacalarda ilk sen ol." : "")], [HALKA ? "Yeni gün, yeni sıralama" : "Yeni gün, yeni bulmacalar", (HALKA ? "Dünkü lider tablosu sıfırlandı. " : "") + "Yıldız Yolu ve Ayet Tamamla hazır."], ["Sabah zikri", "Sübhânallah, Elhamdülillah, Allâhu ekber. Tesbihatla başla, sonra bulmacalara geç."]];
+        const NOON = [["Öğle molası: 3 dakika", "Kim Bu? ve Kıssa Sırala seni bekliyor." + (HALKA ? " Halka seni sıralamada arıyor." : "")], ["Ağacın seni bekliyor", "Bir zikirle kalp ağacını sula; yaprakları solmasın."], ...(HALKA ? [["Dua halkası", "Bir kardeşin dua bekliyor. “Âmin” de, melek sana da aynısını istesin."], ["Liderlik tablosu kızışıyor", "Bugün kaç kişi oynadı, sen kaçıncısın? Hemen bak."]] : [["Bir kardeşin için dua et", "Yanında olmayan birine dua edince melek “Sana da aynısı” der. (Müslim, Zikir)"], ["Camiye Git", "Bugünün labirenti hazır. Üç kandili topla, camiye var."]])];
+        const PM = [["Serini bozma", "Bugünkü oyunları bitirmeden günü kapatma. Seri devam etsin!"], ["Bugünkü virdin", "Az da olsa devamlı olan amel… Virdinden kalanlara bir göz at."], ["Gece olmadan", "Seyyidü'l-İstiğfâr'ı okudun mu? Akşam okuyana müjde var."], ["Günün kapanışı", "Bugün skorun ne oldu?" + (HALKA ? " Sonucunu halkada paylaş." : " Bir bak, eksik kalan bulmacan olmasın.")]];
         for (let d = 0; d < 7; d++) {
           const day = new Date(); day.setDate(day.getDate() + d);
           [[8, 20, AM], [13, 15, NOON], [20, 40, PM]].forEach(([hh, mm, arr], k) => {
@@ -4315,7 +4320,7 @@ window.Akis = (function () {
     const hp = S.tree.h;
     const m = Community.me && Community.me(), joined = !!m;
     v.innerHTML = `<div class="page">
-      <div class="me-top"><div class="av">${Avatars.svg(m && m.avatar ? m.avatar : { i: "cinar", b: "yaprak" }, 72)}</div><div style="flex:1"><b>${esc(joined ? m.name : "Misafir")}</b><small>${joined ? "Halka üyesi" : "Halkaya katılınca sıralamada görünürsün"}</small></div><button class="btn sm ${joined ? "ghost" : ""}" id="meEdit">${joined ? "Düzenle" : "Katıl"}</button></div>
+      <div class="me-top"><div class="av">${Avatars.svg(m && m.avatar ? m.avatar : { i: "cinar", b: "yaprak" }, 72)}</div><div style="flex:1"><b>${esc(joined ? m.name : HALKA ? "Misafir" : "Profilin")}</b><small>${joined ? "Halka üyesi" : HALKA ? "Halkaya katılınca sıralamada görünürsün" : "Bilgilerin yalnızca bu telefonda"}</small></div>${HALKA ? `<button class="btn sm ${joined ? "ghost" : ""}" id="meEdit">${joined ? "Düzenle" : "Katıl"}</button>` : ""}</div>
       ${joined ? `<div class="me-ranks" id="meRanks">${["Bulmaca", "Zikir", "Nur"].map((t) => `<div class="me-rk"><b>–</b><span>${t}</span><small>bugünkü sıran</small></div>`).join("")}</div>` : ""}
       <div class="section-t">Kalp ağacın</div>
       <div class="garden"><div id="treeBox">${treeSVG()}</div><div class="stage">${STAGES[st][1]}<small>${STAGES[st][2]}</small></div>
@@ -4456,10 +4461,10 @@ window.Akis = (function () {
     x.direction = "ltr";
     x.font = "bold 48px Amiri, serif"; x.fillStyle = "#e9c66d"; x.textAlign = "center"; x.fillText("Sekîne", W / 2, Hh - 112); x.font = "26px system-ui"; x.fillStyle = "#b9b6d8"; x.fillText("Huzur Kartları", W / 2, Hh - 76);
     const url = c.toDataURL("image/png");
-    mount(); ov.innerHTML = `<div class="ov-top"><button class="xbtn" id="ovx">${I.x}</button><div class="t">Paylaşım görseli</div></div><div class="share-wrap"><img src="${url}" alt="Paylaşım görseli"><p class="about">${NATIVE ? "" : "Görsele basılı tutarak kaydedebilirsin."}</p><div class="row" style="justify-content:center">${NATIVE ? `<button class="btn" id="shNative">Paylaş</button>` : ""}<button class="btn ghost" id="shHalka">Halkada paylaş</button><button class="btn ghost" id="shTxt">Metni kopyala</button></div></div>`;
+    mount(); ov.innerHTML = `<div class="ov-top"><button class="xbtn" id="ovx">${I.x}</button><div class="t">Paylaşım görseli</div></div><div class="share-wrap"><img src="${url}" alt="Paylaşım görseli"><p class="about">${NATIVE ? "" : "Görsele basılı tutarak kaydedebilirsin."}</p><div class="row" style="justify-content:center">${NATIVE ? `<button class="btn" id="shNative">Paylaş</button>` : ""}${HALKA ? `<button class="btn ghost" id="shHalka">Halkada paylaş</button>` : ""}<button class="btn ghost" id="shTxt">Metni kopyala</button></div></div>`;
     ov.style.background = "#05070f";
     $("#ovx").onclick = closeOv;
-    $("#shHalka").onclick = async () => { const ref = CARD[it.id] ? "card:" + it.id : DUA[it.id] ? "dua:" + it.id : null; if (!ref) return toast("Bu içerik halkada paylaşılamıyor"); if (!Community.joined()) { closeOv(); go("halka"); return toast("Paylaşmak için önce Halka'ya katıl"); } if (await Community.share(ref)) $("#shHalka").disabled = true; };
+    if (HALKA) $("#shHalka").onclick = async () => { const ref = CARD[it.id] ? "card:" + it.id : DUA[it.id] ? "dua:" + it.id : null; if (!ref) return toast("Bu içerik halkada paylaşılamıyor"); if (!Community.joined()) { closeOv(); go("halka"); return toast("Paylaşmak için önce Halka'ya katıl"); } if (await Community.share(ref)) $("#shHalka").disabled = true; };
     $("#shTxt").onclick = async () => { try { await navigator.clipboard.writeText(shareText(it)); toast("Metin kopyalandı"); } catch (e) { toast("Kopyalanamadı"); } };
     const sn = $("#shNative"); if (sn) sn.onclick = async () => { try { const FS = plug("Filesystem"), SH = plug("Share"); const name = "sekine-" + Date.now() + ".png"; const r = await FS.writeFile({ path: name, data: url.split(",")[1], directory: "CACHE" }); await SH.share({ title: "Sekîne", text: shareText(it), files: [r.uri] }); } catch (e) { toast("Paylaşılamadı"); } };
   }
